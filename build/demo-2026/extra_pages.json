@@ -1,0 +1,16 @@
+[
+ {
+  "key": "about",
+  "title": "من نحن",
+  "slug": "من-نحن",
+  "template": "",
+  "content": "<!-- wp:paragraph -->\n<p>KooraPress موقع عربي متخصص في أخبار كرة القدم. نتابع الدوريات العربية والعالمية يوماً بيوم، وننقل لك النتائج والمواعيد وجداول الترتيب والأخبار في مكان واحد.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">ماذا نقدم</h2>\n<!-- /wp:heading -->\n\n<!-- wp:list -->\n<ul class=\"wp-block-list\"><!-- wp:list-item -->\n<li>أخبار كرة القدم أولاً بأول من الدوريات العربية والأوروبية.</li>\n<!-- /wp:list-item --><!-- wp:list-item -->\n<li>نتائج المباريات المباشرة ومواعيدها وجداول الترتيب.</li>\n<!-- /wp:list-item --><!-- wp:list-item -->\n<li>تقارير ومقالات تحليلية عن الفرق واللاعبين.</li>\n<!-- /wp:list-item --><!-- wp:list-item -->\n<li>صفحة خاصة لكل دوري وفريق تجمع أخباره ومبارياته.</li>\n<!-- /wp:list-item --></ul>\n<!-- /wp:list -->\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">رسالتنا</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>نسعى لتقديم خبر رياضي دقيق وسريع وسهل القراءة، بلغة عربية واضحة، مع ذكر مصادرنا واحترام حقوقها.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">تواصل معنا</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>لديك اقتراح أو تصحيح خبر أو استفسار عن الإعلان؟ يسعدنا تواصلك عبر صفحة <a href=\"{{page_url:contact}}\">اتصل بنا</a>.</p>\n<!-- /wp:paragraph -->"
+ },
+ {
+  "key": "contact",
+  "title": "اتصل بنا",
+  "slug": "اتصل-بنا",
+  "template": "",
+  "content": "<!-- wp:paragraph -->\n<p>يسعدنا تواصلك مع فريق KooraPress. أرسل لنا ملاحظاتك أو تصحيح خبر أو استفسارك عن الإعلان في الموقع، وسنرد عليك في أقرب وقت.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph {\"className\":\"ka-admin-note\"} -->\n<p class=\"ka-admin-note\"><strong>Contact form (only editors see this note):</strong> create your form in your forms plugin, for example WPForms → Add New. Then edit this page, add the form's block (or paste its shortcode) here, and delete this note.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">قبل أن تراسلنا</h2>\n<!-- /wp:heading -->\n\n<!-- wp:list -->\n<ul class=\"wp-block-list\"><!-- wp:list-item -->\n<li>لتصحيح خبر: أرسل رابط الخبر وما يجب تصحيحه.</li>\n<!-- /wp:list-item --><!-- wp:list-item -->\n<li>للإعلان في الموقع: اذكر اسم شركتك ونوع الإعلان الذي تريده.</li>\n<!-- /wp:list-item --><!-- wp:list-item -->\n<li>نحاول الرد على كل الرسائل خلال يومين.</li>\n<!-- /wp:list-item --></ul>\n<!-- /wp:list -->"
+ }
+]

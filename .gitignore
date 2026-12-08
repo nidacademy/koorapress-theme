@@ -1,0 +1,30 @@
+.DS_Store
+*.zip
+*.log
+.env*
+*login*.txt
+*.sql
+node_modules/
+handoff/
+koora-autowriter/
+# Raw captures of the original site: not ours to republish
+analysis/pages/
+analysis/screenshots/
+analysis/source-css/
+analysis/*.json
+
+# Pexels photos: their terms forbid passing the files on; the importer downloads them
+build/demo-2026/photos/*.webp
+
+# User guide: build output and raw screenshots (only the PDFs and scripts are kept)
+guide/.jpg/
+guide/.ar/
+guide/shots/
+guide/annotated/
+
+# Kept on this laptop only, not in the repository
+CLAUDE.md
+analysis/
+build/media/
+build/gen_media.py
+build/make_demo.py

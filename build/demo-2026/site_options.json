@@ -1,0 +1,32 @@
+{
+ "_about": "Live site settings copied into demo.json by make_demo.py (2026-12-07; Customizer look checked against live 2026-12-08). No keys, ad codes or private data.",
+ "core": {"timezone_string": "Africa/Casablanca", "start_of_week": "1", "date_format": "j F Y", "time_format": "H:i"},
+ "tagline": "الموقع الرياضي العربي",
+ "ka": {
+  "ka_design": "premium",
+  "ka_cookie_banner": "1",
+  "ka_ads_enabled": "1",
+  "ka_ad_leaderboard_enabled": "1",
+  "ka_ad_rectangle_enabled": "1",
+  "ka_ad_inarticle_first": "3",
+  "ka_ad_inarticle_max": "3",
+  "ka_hb_header": "{\"desktop\":{\"top\":{\"start\":[],\"center\":[],\"end\":[]},\"main\":{\"start\":[\"search\"],\"center\":[\"menu\"],\"end\":[\"logo\"]},\"bottom\":{\"start\":[],\"center\":[],\"end\":[]}},\"mobile\":{\"top\":{\"start\":[],\"center\":[],\"end\":[]},\"main\":{\"start\":[\"menu_button\"],\"center\":[],\"end\":[\"logo\"]},\"bottom\":{\"start\":[],\"center\":[],\"end\":[]}},\"rows\":{\"top\":{\"bg\":\"\",\"color\":\"\",\"pad\":\"\"},\"main\":{\"bg\":\"\",\"color\":\"\",\"pad\":20},\"bottom\":{\"bg\":\"\",\"color\":\"\",\"pad\":\"\"}}}",
+  "ka_hb_footer": "{\"desktop\":{\"top\":{\"start\":[],\"center\":[],\"end\":[]},\"main\":{\"start\":[\"links\"],\"center\":[\"logo\"],\"end\":[\"copyright\"]},\"bottom\":{\"start\":[],\"center\":[],\"end\":[]}},\"mobile\":{\"top\":{\"start\":[],\"center\":[],\"end\":[]},\"main\":{\"start\":[],\"center\":[\"logo\",\"copyright\",\"badges\",\"social\",\"links\"],\"end\":[]},\"bottom\":{\"start\":[],\"center\":[],\"end\":[]}},\"rows\":{\"top\":{\"bg\":\"\",\"color\":\"\",\"pad\":\"\"},\"main\":{\"bg\":\"\",\"color\":\"\",\"pad\":\"\"},\"bottom\":{\"bg\":\"\",\"color\":\"\",\"pad\":\"\"}}}",
+  "ka_hb_items": "{\"menu\":{\"source\":\"primary\"},\"menu_button\":{\"source\":\"primary\"},\"live\":{\"label\":\"مباشر\",\"url\":\"/مباريات-اليوم/\"},\"social\":{\"youtube\":\"#\",\"facebook\":\"#\",\"instagram\":\"#\",\"x\":\"#\",\"tiktok\":\"#\",\"snapchat\":\"\",\"telegram\":\"\",\"whatsapp\":\"\"},\"badges\":{\"play\":\"#\",\"appstore\":\"#\"},\"copyright\":{\"text\":\"كل الحقوق محفوظة {site} © {year}\"},\"button\":{\"label\":\"اشترك\",\"url\":\"#\",\"style\":\"brand\",\"newtab\":0},\"html\":{\"content\":\"\"}}"
+ },
+ "cz": {
+  "art_comments": "0", "art_link": "#5b2a9c", "c_brand": "#5b2a9c", "c_card": "#ffffff", "c_live": "#e11d48",
+  "c_on_brand": "#ffffff", "c_page": "#f3f2f7", "c_radius": "8", "c_text": "#1b1230", "card_border": "auto",
+  "cm_match": "0", "cols": "auto", "font": "tajawal", "foot_bg": "#1b0f33", "foot_text": "#d8d0ea",
+  "header_bg": "#ffffff", "header_shrink": "on", "header_sticky": "1", "header_text": "#1b1230", "home_ticker": "1",
+  "lay_archive": "grid", "lay_hero": "classic", "lay_leagues": "list", "lay_news": "grid", "lay_side": "left",
+  "logo": "normal", "look": "premium", "lt_carousel": "0", "n_card_border": "auto", "n_card_bw": "none",
+  "pb_home": "1", "pb_on": "1", "pg_bot": "120", "pg_layout": "normal", "pg_style": "unboxed", "pg_title": "show", "pg_top": "84",
+  "progress": "1", "ps_mine": "1", "strip_bw": "auto", "stripdiv_bw": "auto"
+ },
+ "proscores": {"proscores_credit": "on", "proscores_lang": "en", "lmt_text": "true", "fs": "13px", "live_clr": "#c2292b", "c_bg": "#f5f5f5", "l_bg": "#ffffff", "m_bg": "#ffffff", "m_bg2": "#ffffff", "score_bg": "#e7c023", "score_bg2": "#fbf4da", "lmt_ani": "false", "fa": "\"IBM Plex Sans Arabic\", Tahoma, sans-serif", "tar": "#1a1a1a", "clr": "#1a1a1a", "lbg": "#ffffff", "dbg": "#f5f5f5", "c_clr": "#1a1a1a", "c_fw": "bold", "c_tt": "capitalize", "l_clr": "#1a1a1a", "l_fw": "bold", "l_tt": "capitalize", "m_clr": "#1a1a1a", "m_tt": "capitalize", "md_tt": "capitalize", "flagw": "16px", "inc_bg": "#f5f5f5", "inc_color": "#1a1a1a", "inc_score": "#e7c023", "inc_score_color": "#000000", "inc_fs": "12px", "inc_img": "16px", "proscores_word": "livescore"},
+ "plugins": [
+  {"slug": "proscores-live-scores", "file": "proscores-live-scores/proscores.php", "name": "ProScores"},
+  {"slug": "litespeed-cache", "file": "litespeed-cache/litespeed-cache.php", "name": "LiteSpeed Cache", "only": "litespeed"}
+ ]
+}

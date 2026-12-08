@@ -1,0 +1,105 @@
+/*
+Theme Name: KooraPress Theme
+Theme URI: https://github.com/nidacademy/koorapress-theme
+Author: Nid Academy
+Author URI: https://github.com/nidacademy
+Description: KooraPress Theme: a right-to-left block theme for Arabic football sites, with ready designs you can fully customise. Works with the KooraPress Core plugin.
+Version: 2.0.21
+Requires at least: 6.5
+Tested up to: 7.1
+Requires PHP: 8.0
+License: GPL-2.0-or-later
+Update URI: https://github.com/nidacademy/koorapress-theme
+Text Domain: koorapress
+*/
+
+/* ---------- Header ---------- */
+.ka-site-header { position: sticky; top: var(--wp-admin--admin-bar--height, 0px); z-index: 50; box-shadow: 0 1px 0 rgba(0,0,0,.06); }
+.ka-site-header .wp-block-navigation__container { gap: 4px 20px; }
+.ka-site-header .wp-block-navigation-item__content { padding: 18px 0; }
+.ka-site-header .wp-block-navigation__submenu-container { border-radius: 12px; border: 1px solid rgba(0,0,0,.08) !important; box-shadow: 0 10px 30px rgba(0,0,0,.12); padding: 8px; min-width: 220px !important; }
+.ka-site-header .wp-block-navigation__submenu-container .wp-block-navigation-item__content { padding: 8px 12px; border-radius: 6px; font-weight: 500; }
+.ka-site-header .wp-block-navigation__submenu-container .wp-block-navigation-item__content:hover { background: var(--wp--preset--color--page); text-decoration: none; }
+.ka-site-header .wp-block-navigation-item.current-menu-item > a { box-shadow: inset 0 -3px 0 var(--wp--preset--color--brand); }
+.ka-site-header .wp-block-search__button { background: transparent; color: var(--wp--preset--color--contrast); padding: 6px; }
+.ka-site-header .wp-block-loginout a { font-size: 13px; font-weight: 700; }
+.ka-live-pill { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; }
+.ka-live-pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--wp--preset--color--brand); }
+/* Mobile overlay menu: flat list instead of dropdown boxes */
+.ka-site-header .wp-block-navigation__responsive-container.is-menu-open { padding: 64px 20px 24px; }
+.ka-site-header .is-menu-open .wp-block-navigation__container { gap: 0; width: 100%; }
+.ka-site-header .is-menu-open .wp-block-navigation-item { width: 100%; border-bottom: 1px solid var(--wp--preset--color--line); }
+.ka-site-header .is-menu-open .wp-block-navigation-item__content { padding: 12px 0 !important; }
+.ka-site-header .is-menu-open .wp-block-navigation__submenu-container { border: 0 !important; box-shadow: none; padding: 0 16px 8px !important; min-width: 0 !important; }
+.ka-site-header .is-menu-open .wp-block-navigation__submenu-container .wp-block-navigation-item { border: 0; }
+.ka-site-header .is-menu-open .wp-block-navigation__submenu-container .wp-block-navigation-item__content { padding: 6px 0 !important; font-weight: 500; }
+@media (min-width: 1024px) { .ka-only-mobile { display: none !important; } }
+@media (max-width: 1023px) {
+	.ka-site-header .wp-block-site-logo img { width: 120px !important; }
+	.ka-hide-mobile { display: none !important; }
+}
+
+/* ---------- Cards ---------- */
+.ka-card { background: var(--wp--preset--color--base); border-radius: 16px; overflow: hidden; }
+.ka-card-pad { background: var(--wp--preset--color--base); border-radius: 16px; padding: 16px; }
+.ka-post-card { height: 100%; display: flex; flex-direction: column; }
+.ka-post-card .wp-block-post-featured-image { margin: 0; }
+.ka-post-card .wp-block-post-featured-image img { border-radius: 16px 16px 0 0; }
+.ka-post-card .ka-post-card__body { padding: 12px 16px 16px; flex: 1; }
+.ka-post-card .wp-block-post-title a:hover, .ka-row-card .wp-block-post-title a:hover { text-decoration: underline; }
+.ka-row-card { background: var(--wp--preset--color--base); border-radius: 16px; padding: 12px; }
+.ka-row-card .wp-block-post-featured-image { flex: 0 0 38%; margin: 0; }
+.ka-row-card .wp-block-post-featured-image img { border-radius: 10px; }
+.wp-block-post-template.is-layout-grid > li, .wp-block-post-template > li { margin: 0; }
+
+/* Hero card (group with featured image + overlay text) */
+.ka-hero-card { position: relative; border-radius: 16px; overflow: hidden; background: #000; height: 100%; }
+.ka-hero-card .wp-block-post-featured-image { margin: 0; height: 100%; }
+.ka-hero-card .wp-block-post-featured-image img { border-radius: 0; height: 100% !important; min-height: 320px; object-fit: cover; }
+.ka-hero-card__body { position: absolute; inset: auto 0 0 0; padding: 48px 20px 20px; background: linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.85) 70%); color: #fff; pointer-events: none; }
+.ka-hero-card__body a { pointer-events: auto; color: #fff; }
+.ka-hero-card__body .wp-block-post-title { margin: 6px 0; }
+.ka-hero-card__body .wp-block-post-terms a { color: var(--wp--preset--color--brand) !important; }
+.ka-hero-card__body .wp-block-post-date { color: rgba(255,255,255,.8); }
+.ka-home-hero .wp-block-query, .ka-home-hero .wp-block-post-template, .ka-home-hero .wp-block-post-template > li { height: 100%; }
+.ka-home-hero > .wp-block-column:nth-child(2) .wp-block-post-template { display: grid; grid-template-rows: 1fr 1fr; gap: 16px; }
+@media (max-width: 781px) { .ka-hero-card .wp-block-post-featured-image img { min-height: 220px; } .ka-home-hero > .wp-block-column:nth-child(2) .wp-block-post-template { grid-template-rows: none; grid-template-columns: 1fr 1fr; } }
+
+/* Video cards */
+.ka-video .wp-block-post-featured-image { position: relative; }
+.ka-video .wp-block-post-featured-image::after { content: "▶"; position: absolute; inset: 0; margin: auto; width: 48px; height: 48px; border-radius: 50%; background: rgba(0,0,0,.6); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 18px; pointer-events: none; }
+
+/* Section heading row */
+.ka-section-head { border-bottom: 2px solid var(--wp--preset--color--line); padding-bottom: 8px; }
+.ka-section-head h2, .ka-section-head h3 { margin: 0; position: relative; }
+.ka-more-link a { font-weight: 700; font-size: 14px; }
+.ka-more-link a::after { content: " ‹"; }
+
+/* Article */
+.ka-article .wp-block-post-content { font-size: 17px; line-height: 1.9; }
+.ka-article .wp-block-post-content p { margin-block: 0 1.1em; }
+.ka-article .wp-block-post-content a { color: var(--wp--preset--color--brand-dark); text-decoration: underline; }
+.ka-article .wp-block-post-featured-image figcaption, .ka-caption { font-size: 12px; color: var(--wp--preset--color--meta); }
+.ka-author-box { background: var(--wp--preset--color--page); border-radius: 12px; padding: 16px; }
+.ka-author-box .wp-block-post-author__avatar img { border-radius: 50%; }
+.wp-block-comments { background: var(--wp--preset--color--base); border-radius: 16px; padding: 16px; }
+.wp-block-comment-template li { border-bottom: 1px solid var(--wp--preset--color--line); padding-block: 8px; }
+.wp-block-post-comments-form input:not([type=submit]):not([type=checkbox]), .wp-block-post-comments-form textarea { border: 1px solid var(--wp--preset--color--line); border-radius: 4px; padding: 10px; font: inherit; width: 100%; }
+
+/* Pagination */
+.wp-block-query-pagination { background: var(--wp--preset--color--base); border-radius: 12px; padding: 12px 16px; }
+.wp-block-query-pagination-numbers .page-numbers { padding: 4px 10px; border-radius: 4px; }
+.wp-block-query-pagination-numbers .page-numbers.current { background: var(--wp--preset--color--brand); }
+
+/* Footer */
+.ka-site-footer .wp-block-social-links .wp-social-link { background: var(--wp--preset--color--contrast) !important; color: #fff !important; }
+.ka-store-badge a { display: inline-flex; align-items: center; gap: 6px; background: var(--wp--preset--color--contrast); color: #fff !important; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; text-decoration: none !important; }
+
+/* Search & 404 */
+.wp-block-search__input { border: 1px solid var(--wp--preset--color--line); border-radius: 4px; padding: 10px 12px; }
+
+@media (max-width: 781px) {
+	.ka-row-card { flex-wrap: nowrap !important; }
+	.ka-row-card .wp-block-post-featured-image { flex-basis: 34%; }
+	.ka-row-card .wp-block-post-title { font-size: 15px !important; }
+}

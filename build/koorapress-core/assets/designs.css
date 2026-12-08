@@ -1,0 +1,980 @@
+/*
+ * Layout and style settings (Customizer → Layout & style). A ready design only fills these in;
+ * every one can be changed afterwards. Each setting is an attribute on <html>:
+ *   data-ka-look     card style       classic | night | pitch | daily | clean | outline | magazine | photo | bold | accent
+ *   data-ka-font     font             plex | cairo | tajawal
+ *   data-ka-logo     logo colour      normal | white
+ *   data-ka-hero     home top         classic | wide | split | half
+ *   data-ka-news     news sections    grid | feature | list
+ *   data-ka-side     sidebar          left | right | below
+ *   data-ka-leagues  leagues list     list | chips | tiles
+ *   data-ka-archive  news pages       list | grid
+ * The default value of each has no rules here. Fonts load only when used.
+ */
+
+@font-face { font-family: "Cairo"; font-style: normal; font-weight: 400 700; font-display: swap; src: url(fonts/cairo-arabic-400-700.woff2) format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
+@font-face { font-family: "Cairo"; font-style: normal; font-weight: 400 700; font-display: swap; src: url(fonts/cairo-latin-400-700.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Tajawal"; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/tajawal-arabic-400.woff2) format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
+@font-face { font-family: "Tajawal"; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/tajawal-arabic-500.woff2) format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
+@font-face { font-family: "Tajawal"; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/tajawal-arabic-700.woff2) format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
+@font-face { font-family: "Tajawal"; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/tajawal-latin-400.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Tajawal"; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/tajawal-latin-500.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Tajawal"; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/tajawal-latin-700.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+/* "White logo" setting, for a dark header or footer: the whole logo turns white. */
+html[data-ka-logo="white"] :is(.ka-site-header, .ka-site-footer) .wp-block-site-logo img { filter: brightness(0) invert(1); }
+
+/* Shared by all designs: news-card corners follow the design's corner setting. */
+html[data-ka-look]:not([data-ka-look="classic"]) .ka-post-card { border-radius: var(--ka-radius); overflow: hidden; }
+html[data-ka-look]:not([data-ka-look="classic"]) .ka-post-card .wp-block-post-featured-image img { border-radius: 0; }
+html[data-ka-look]:not([data-ka-look="classic"]) .ka-row-card, html[data-ka-look]:not([data-ka-look="classic"]) .ka-card-pad { border-radius: var(--ka-radius); }
+
+/* =====================================================================
+   Stadium Night: dark, titles over the photos, glowing yellow scores
+   ===================================================================== */
+html[data-ka-look="night"] {
+	color-scheme: dark;
+	--wp--preset--color--muted: #a6b0bd;
+	--wp--preset--color--meta: #8b949e;
+	--wp--preset--color--chip: #21262d;
+	--wp--preset--color--line: #30363d;
+	--wp--preset--color--brand-tint: #2b2611;
+	--wp--preset--color--brand-dark: #f0cf4a;
+	--ka-line: rgba(255, 255, 255, .1);
+}
+html[data-ka-look="night"] .ka-ad__box { background: #1c2128; border-color: #30363d; color: #8b949e; }
+html[data-ka-look="night"] :is(.ka-card, .ka-card-pad, .ka-trending, .ka-ps-table) { box-shadow: 0 0 0 1px #21262d; }
+/* News cards: title and date on the photo, over a dark fade. */
+html[data-ka-look="night"] .ka-post-card:has(.wp-block-post-featured-image img) { position: relative; }
+html[data-ka-look="night"] .ka-post-card:has(.wp-block-post-featured-image img) .wp-block-post-featured-image img { aspect-ratio: 4 / 3 !important; height: auto; transition: transform .4s; }
+html[data-ka-look="night"] .ka-post-card:has(.wp-block-post-featured-image img):hover .wp-block-post-featured-image img { transform: scale(1.04); }
+html[data-ka-look="night"] .ka-post-card:has(.wp-block-post-featured-image img) .ka-post-card__body { position: absolute; inset: auto 0 0 0; padding: 56px 16px 14px; background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, .92) 60%); pointer-events: none; }
+html[data-ka-look="night"] .ka-post-card .ka-post-card__body a { pointer-events: auto; }
+html[data-ka-look="night"] .ka-post-card:has(.wp-block-post-featured-image img) .wp-block-post-title a { color: #fff; }
+html[data-ka-look="night"] .ka-post-card:has(.wp-block-post-featured-image img) .wp-block-post-date { color: rgba(255, 255, 255, .7); }
+html[data-ka-look="night"] .ka-post-card .wp-block-post-terms a { color: var(--ka-brand); }
+/* Section titles: short yellow line under the title. */
+html[data-ka-look="night"] .ka-section-head { border-bottom-color: #30363d; }
+html[data-ka-look="night"] :is(.ka-section-head h2, .ka-section-head h3, .ka-section-title)::after { content: ""; display: block; width: 44px; height: 3px; margin-top: 6px; border-radius: 2px; background: var(--ka-accent, var(--ka-brand)); box-shadow: 0 0 10px rgba(231, 192, 35, .5); }
+/* Scores glow; tabs are underlined instead of filled. */
+html[data-ka-look="night"] .ka-ps--list .promac pro_score, html[data-ka-look="night"] .ka-mcard__row b { color: var(--ka-brand) !important; text-shadow: 0 0 12px rgba(231, 192, 35, .45); }
+html[data-ka-look="night"] :is(.ka-ps__day, .ka-date).is-active { background: transparent; color: var(--ka-brand); box-shadow: inset 0 -3px 0 var(--ka-brand); }
+html[data-ka-look="night"] .ka-ps__day--live::before { box-shadow: 0 0 8px var(--ka-loss); }
+/* Buttons: square, yellow outline. */
+html[data-ka-look="night"] :is(.wp-block-button__link, .ka-btn--brand, .ka-follow) { border: 2px solid var(--ka-brand); border-radius: 4px; background: transparent; color: var(--ka-brand); }
+html[data-ka-look="night"] :is(.wp-block-button__link, .ka-btn--brand, .ka-follow):hover { background: var(--ka-brand); color: #000; }
+html[data-ka-look="night"] .ka-trending__num { color: transparent; -webkit-text-stroke: 1.5px var(--ka-brand); font-size: 26px; }
+
+/* =====================================================================
+   Pitch Green: green labels, scoreboard scores, filled green tabs, Cairo
+   ===================================================================== */
+html[data-ka-look="pitch"] {
+	--wp--preset--color--brand-tint: #ecfccb;
+	--wp--preset--color--brand-dark: #0b6e3a;
+	--wp--preset--color--chip: #e8f1eb;
+	--ka-green: #0b6e3a;
+}
+html[data-ka-look="pitch"] .ka-ad__box { background: repeating-linear-gradient(90deg, #eaf3ec 0 24px, #e2eee5 24px 48px); border-color: #cfe3d5; }
+/* News cards: green bottom edge, league name as a green label. */
+html[data-ka-look="pitch"] .ka-post-card { border-bottom: 4px solid var(--ka-green); box-shadow: 0 1px 3px rgba(11, 61, 34, .08); }
+html[data-ka-look="pitch"] .ka-post-card .wp-block-post-terms a, html[data-ka-look="pitch"] .ka-kicker { display: inline-block; padding: 1px 9px; border-radius: 4px; background: var(--ka-green); color: #fff !important; font-size: 12px; font-weight: 700; text-decoration: none; }
+html[data-ka-look="pitch"] .ka-post-card .wp-block-post-title { font-weight: 800; }
+/* Section titles: green bar beside the title. */
+html[data-ka-look="pitch"] .ka-section-head { border-bottom: 0; }
+html[data-ka-look="pitch"] :is(.ka-section-head h2, .ka-section-head h3, .ka-section-title) { padding-inline-start: 12px; border-inline-start: 5px solid var(--ka-accent, var(--ka-green)); line-height: 1.3; }
+/* Scores look like a scoreboard. */
+html[data-ka-look="pitch"] .ka-ps--list .promac pro_score { display: inline-block; min-width: 26px; padding: 2px 6px; border-radius: 4px; background: #0a3d22; color: #a3e635 !important; font-weight: 800; text-align: center; font-variant-numeric: tabular-nums; }
+html[data-ka-look="pitch"] .ka-ps--list .promac[klass*="saat"] pro_saat { padding: 2px 8px; border-radius: 4px; background: #e8f1eb; color: var(--ka-green) !important; }
+html[data-ka-look="pitch"] :is(.ka-ps__day, .ka-date).is-active { background: var(--ka-green); color: #fff; }
+html[data-ka-look="pitch"] .ka-ps-table th { color: var(--ka-green); font-weight: 700; }
+/* Buttons: rounded, filled green. */
+html[data-ka-look="pitch"] :is(.wp-block-button__link, .ka-btn--brand, .ka-follow) { border-radius: 8px; background: var(--ka-green); color: #fff; }
+html[data-ka-look="pitch"] .ka-trending__num { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ka-green); color: #fff; font-size: 14px; }
+
+/* =====================================================================
+   Sports Daily: newspaper. No boxes, lines between stories, bold titles
+   ===================================================================== */
+html[data-ka-look="daily"] {
+	--wp--preset--color--brand-tint: #fde8eb;
+	--wp--preset--color--brand-dark: #a00d25;
+	--ka-line: #dcdcdc;
+}
+html[data-ka-look="daily"] :is(h1, h2, h3, .ka-section-title) { font-weight: 800; letter-spacing: -.01em; }
+/* News cards: no box; photo, then a bold headline, with a line under each story. */
+html[data-ka-look="daily"] .ka-post-card { border-radius: 0; background: transparent; border-bottom: 1px solid var(--ka-line); padding-bottom: 12px; }
+html[data-ka-look="daily"] .ka-post-card .ka-post-card__body { padding: 10px 0 0; }
+html[data-ka-look="daily"] .ka-post-card .wp-block-post-title { font-size: 19px !important; font-weight: 800; line-height: 1.45; }
+html[data-ka-look="daily"] .ka-post-card .wp-block-post-terms a { color: var(--ka-brand); font-weight: 800; }
+html[data-ka-look="daily"] :is(.ka-card-pad, .ka-trending, .ka-ps-table, .ka-row-card) { border-radius: 0; box-shadow: none; border-top: 3px solid var(--ka-text); }
+/* Section titles: thick black line under, small red square before. */
+html[data-ka-look="daily"] .ka-section-head { border-bottom: 3px solid var(--ka-text); }
+html[data-ka-look="daily"] :is(.ka-section-head h2, .ka-section-head h3)::before, html[data-ka-look="daily"] .ka-section-title::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-inline-end: 8px; background: var(--ka-accent, var(--ka-brand)); vertical-align: middle; }
+/* Match lists: plain table, red underline on the active tab. */
+html[data-ka-look="daily"] :is(.ka-ps__days, .ka-dates__track, .ka-strip__cards) { border-radius: 0; border-width: 0 0 1px; background: transparent; }
+html[data-ka-look="daily"] :is(.ka-ps__day, .ka-date) { border-inline-start: 0; }
+html[data-ka-look="daily"] :is(.ka-ps__day, .ka-date).is-active { background: transparent; color: var(--ka-brand); box-shadow: inset 0 -3px 0 var(--ka-brand); }
+html[data-ka-look="daily"] .ka-ps--list .promac { border-radius: 0 !important; }
+/* Buttons: square, red. */
+html[data-ka-look="daily"] :is(.wp-block-button__link, .ka-btn--brand, .ka-follow) { border-radius: 0; background: var(--ka-brand); color: #fff; }
+html[data-ka-look="daily"] .ka-trending__num { color: var(--ka-brand); font-size: 28px; font-weight: 800; }
+html[data-ka-look="daily"] .ka-site-header { border-bottom: 3px solid var(--ka-brand); }
+html[data-ka-look="daily"] .ka-site-footer { border-top: 3px solid var(--ka-text); }
+
+/* =====================================================================
+   Clean Light: airy, big rounded photos, pill tabs and buttons, Tajawal
+   ===================================================================== */
+html[data-ka-look="clean"] {
+	--wp--preset--color--brand-tint: #e8efff;
+	--wp--preset--color--brand-dark: #1e40af;
+	--wp--preset--color--chip: #eef1f5;
+	--ka-line: rgba(15, 23, 42, .07);
+}
+html[data-ka-look="clean"] :is(.ka-post-card, .ka-card-pad, .ka-trending, .ka-ps-table, .ka-row-card) { box-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 8px 24px rgba(15, 23, 42, .06); }
+html[data-ka-look="clean"] .ka-site-header { box-shadow: 0 1px 0 rgba(15, 23, 42, .06); }
+/* News cards: photo inset inside the card with its own round corners, more space. */
+html[data-ka-look="clean"] .ka-post-card .wp-block-post-featured-image { margin: 8px 8px 0; }
+html[data-ka-look="clean"] .ka-post-card .wp-block-post-featured-image img { border-radius: calc(var(--ka-radius) - 6px); }
+html[data-ka-look="clean"] .ka-post-card .ka-post-card__body { padding: 14px 18px 18px; }
+html[data-ka-look="clean"] .ka-post-card { transition: transform .2s, box-shadow .2s; }
+html[data-ka-look="clean"] .ka-post-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(15, 23, 42, .1); }
+html[data-ka-look="clean"] .ka-post-card .wp-block-post-terms a { color: var(--ka-brand); }
+/* Section titles: small blue dot before, no line. */
+html[data-ka-look="clean"] .ka-section-head { border-bottom: 0; }
+html[data-ka-look="clean"] :is(.ka-section-head h2, .ka-section-head h3)::before, html[data-ka-look="clean"] .ka-section-title::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-inline-end: 10px; border-radius: 50%; background: var(--ka-accent, var(--ka-brand)); box-shadow: 0 0 0 4px #e8efff; vertical-align: middle; }
+/* Day tabs as pills. */
+html[data-ka-look="clean"] :is(.ka-ps__days, .ka-dates__track) { gap: 4px; padding: 4px; border: 0; border-radius: 999px; background: #e3e8f0; }
+html[data-ka-look="clean"] :is(.ka-ps__day, .ka-date) { border: 0; border-radius: 999px; }
+html[data-ka-look="clean"] :is(.ka-ps__day, .ka-date).is-active { box-shadow: 0 2px 8px rgba(29, 78, 216, .3); }
+html[data-ka-look="clean"] .ka-strip__cards { border: 0; border-radius: var(--ka-radius); overflow: hidden; box-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 8px 24px rgba(15, 23, 42, .06); }
+html[data-ka-look="clean"] .ka-ps--list .promac { padding-top: 14px !important; padding-bottom: 14px !important; }
+/* Buttons: full pills. */
+html[data-ka-look="clean"] :is(.wp-block-button__link, .ka-btn--brand, .ka-follow, .ka-btn) { border-radius: 999px; }
+html[data-ka-look="clean"] :is(.wp-block-button__link, .ka-btn--brand) { background: var(--ka-brand); color: #fff; }
+html[data-ka-look="clean"] .ka-trending__num { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #e8efff; color: var(--ka-brand); font-size: 14px; }
+
+/* =====================================================================
+   More card looks (Core 3.2.6). They only shape the cards and use your
+   Colours settings, so they work with any colour scheme.
+   ===================================================================== */
+
+/* Outlined: thin border, no shadow; the border takes the brand colour on hover. */
+html[data-ka-look="outline"] :is(.ka-post-card, .ka-row-card, .ka-card-pad, .ka-trending, .ka-ps-table) { border: 1.5px solid var(--ka-line); box-shadow: none; }
+html[data-ka-look="outline"] :is(.ka-post-card, .ka-row-card) { transition: border-color .2s; }
+html[data-ka-look="outline"] :is(.ka-post-card, .ka-row-card):hover { border-color: var(--ka-brand); }
+html[data-ka-look="outline"] .ka-post-card .wp-block-post-terms a { color: var(--ka-brand); font-weight: 700; }
+html[data-ka-look="outline"] .ka-section-head { border-bottom: 1.5px solid var(--ka-line); }
+
+/* Magazine: no box, large rounded photo, small coloured category above a bigger headline. */
+html[data-ka-look="magazine"] .ka-post-card { background: transparent; box-shadow: none; border-radius: 0; overflow: visible; }
+html[data-ka-look="magazine"] .ka-post-card .wp-block-post-featured-image img { aspect-ratio: 3 / 2 !important; height: auto; border-radius: var(--ka-radius) !important; }
+html[data-ka-look="magazine"] .ka-post-card .ka-post-card__body { padding: 12px 2px 4px; }
+html[data-ka-look="magazine"] .ka-post-card .wp-block-post-terms { font-size: 12px; letter-spacing: .02em; }
+html[data-ka-look="magazine"] .ka-post-card .wp-block-post-terms a { color: var(--ka-brand); font-weight: 800; }
+html[data-ka-look="magazine"] .ka-post-card .wp-block-post-terms::before { content: ""; display: inline-block; width: 18px; height: 3px; margin-inline-end: 6px; vertical-align: middle; border-radius: 2px; background: var(--ka-brand); }
+html[data-ka-look="magazine"] .ka-post-card .wp-block-post-title { font-size: 18px; font-weight: 800; line-height: 1.5; }
+html[data-ka-look="magazine"] .ka-section-head { border-bottom: 0; }
+html[data-ka-look="magazine"] :is(.ka-section-head h2, .ka-section-head h3, .ka-section-title) { font-size: 1.35em; font-weight: 800; }
+
+/* Photo cards: headline on the photo with a dark fade (works with light colours too). */
+html[data-ka-look="photo"] .ka-post-card:has(.wp-block-post-featured-image img) { position: relative; }
+html[data-ka-look="photo"] .ka-post-card:has(.wp-block-post-featured-image img) .wp-block-post-featured-image img { aspect-ratio: 4 / 3 !important; height: auto; transition: transform .4s; }
+html[data-ka-look="photo"] .ka-post-card:has(.wp-block-post-featured-image img):hover .wp-block-post-featured-image img { transform: scale(1.04); }
+html[data-ka-look="photo"] .ka-post-card:has(.wp-block-post-featured-image img) .ka-post-card__body { position: absolute; inset: auto 0 0 0; padding: 60px 16px 14px; background: linear-gradient(180deg, transparent, rgba(0, 0, 0, .82)); pointer-events: none; }
+html[data-ka-look="photo"] .ka-post-card .ka-post-card__body a { pointer-events: auto; }
+html[data-ka-look="photo"] .ka-post-card:has(.wp-block-post-featured-image img) .wp-block-post-title a { color: #fff; }
+html[data-ka-look="photo"] .ka-post-card:has(.wp-block-post-featured-image img) .wp-block-post-date { color: rgba(255, 255, 255, .75); }
+html[data-ka-look="photo"] .ka-post-card:has(.wp-block-post-featured-image img) .wp-block-post-terms a { display: inline-block; padding: 1px 8px; border-radius: 4px; background: var(--ka-brand); color: var(--ka-on-brand); }
+html[data-ka-look="photo"] .ka-post-card:has(.wp-block-post-featured-image img) .wp-block-post-excerpt { display: none; }
+
+/* Bold: thick dark outline with a solid offset shadow, square-ish corners. */
+html[data-ka-look="bold"] :is(.ka-post-card, .ka-row-card, .ka-card-pad, .ka-trending, .ka-ps-table) { border: 2px solid var(--ka-text); border-radius: 6px; box-shadow: 4px 4px 0 var(--ka-text); }
+html[data-ka-look="bold"] :is(.ka-post-card, .ka-row-card) { transition: transform .15s, box-shadow .15s; }
+html[data-ka-look="bold"] :is(.ka-post-card, .ka-row-card):hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ka-text); }
+html[data-ka-look="bold"] .ka-post-card .wp-block-post-featured-image { border-bottom: 2px solid var(--ka-text); }
+html[data-ka-look="bold"] .ka-post-card .wp-block-post-terms a { display: inline-block; padding: 0 8px; border: 1.5px solid var(--ka-text); border-radius: 4px; background: var(--ka-brand); color: var(--ka-on-brand); font-weight: 700; }
+html[data-ka-look="bold"] .ka-post-card .wp-block-post-title { font-weight: 800; }
+html[data-ka-look="bold"] .ka-section-head { border-bottom: 2px solid var(--ka-text); }
+html[data-ka-look="bold"] :is(.wp-block-button__link, .ka-btn--brand, .ka-follow) { border: 2px solid var(--ka-text); border-radius: 6px; box-shadow: 3px 3px 0 var(--ka-text); }
+
+/* Accent: a brand-coloured stripe on top of each card and a category chip. */
+html[data-ka-look="accent"] :is(.ka-post-card, .ka-row-card, .ka-card-pad, .ka-trending, .ka-ps-table) { border-top: 4px solid var(--ka-brand); box-shadow: 0 1px 3px rgba(0, 0, 0, .06); }
+html[data-ka-look="accent"] .ka-post-card .wp-block-post-terms a { display: inline-block; padding: 1px 9px; border-radius: 999px; background: var(--ka-brand); color: var(--ka-on-brand); font-weight: 700; font-size: 12px; }
+html[data-ka-look="accent"] .ka-post-card .wp-block-post-title { font-weight: 800; }
+html[data-ka-look="accent"] .ka-section-head { border-bottom: 0; }
+html[data-ka-look="accent"] :is(.ka-section-head h2, .ka-section-head h3, .ka-section-title) { padding-inline-start: 10px; border-inline-start: 4px solid var(--ka-accent, var(--ka-brand)); line-height: 1.3; }
+html[data-ka-look="accent"] :is(.ka-ps__day, .ka-date).is-active { background: var(--ka-brand); color: var(--ka-on-brand); }
+
+/* Fonts */
+html[data-ka-font="cairo"] body { font-family: "Cairo", Tahoma, sans-serif; }
+html[data-ka-font="tajawal"] body { font-family: "Tajawal", Tahoma, sans-serif; }
+
+/* Leagues list style (any screen size) */
+html[data-ka-leagues="chips"] .ka-home-hero .ka-complist ul { flex-direction: row; flex-wrap: wrap; }
+html[data-ka-leagues="chips"] .ka-home-hero .ka-complist li { flex: 0 0 auto; }
+html[data-ka-leagues="chips"] .ka-home-hero .ka-complist a { border-radius: 999px; padding: 8px 16px; }
+html[data-ka-leagues="tiles"] .ka-home-hero .ka-complist ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+html[data-ka-leagues="tiles"] .ka-home-hero .ka-complist a { padding: 12px 14px; border-radius: 12px; }
+
+/* ================================================================
+   Page arrangement (computers and tablets, 782px and up). Phones keep the stacked layout.
+   ROW = a two-column page row: news column + sidebar (home sections, news pages, articles).
+   ================================================================ */
+@media (min-width: 782px) {
+
+	/* ---------- Home top: the three blocks are main story, two next stories, leagues ---------- */
+	html:is([data-ka-hero="wide"], [data-ka-hero="split"], [data-ka-hero="half"]) .ka-home-hero { display: grid !important; grid-template-columns: 1fr 1fr; gap: 16px; }
+	html:is([data-ka-hero="wide"], [data-ka-hero="split"], [data-ka-hero="half"]) .ka-home-hero > .wp-block-column { width: auto !important; margin: 0 !important; }
+	html:is([data-ka-hero="wide"], [data-ka-hero="split"], [data-ka-hero="half"]) .ka-home-hero > .wp-block-column:nth-child(3) { grid-column: 1 / -1; }
+	html:is([data-ka-hero="wide"], [data-ka-hero="split"], [data-ka-hero="half"]) .ka-home-hero > .wp-block-column:nth-child(2) .wp-block-post-template { grid-template-rows: none !important; grid-template-columns: 1fr 1fr; }
+
+	/* Wide: main story across the full width, the next two side by side under it. */
+	html[data-ka-hero="wide"] .ka-home-hero > .wp-block-column:nth-child(-n+2) { grid-column: 1 / -1; }
+	html[data-ka-hero="wide"] .ka-home-hero > .wp-block-column:nth-child(1) .ka-hero-card img { height: 500px !important; min-height: 0 !important; }
+	html[data-ka-hero="wide"] .ka-home-hero > .wp-block-column:nth-child(2) .ka-post-card .wp-block-post-featured-image img { aspect-ratio: 2 / 1 !important; }
+
+	/* Split: newspaper front page, photo on one side and a big headline on the other. */
+	html[data-ka-hero="split"] .ka-home-hero { gap: 24px; }
+	html[data-ka-hero="split"] .ka-home-hero > .wp-block-column:nth-child(-n+2) { grid-column: 1 / -1; }
+	html[data-ka-hero="split"] .ka-home-hero > .wp-block-column:nth-child(1) .ka-hero-card { display: grid; grid-template-columns: 3fr 2fr; background: transparent; border-radius: 0; border-bottom: 1px solid var(--ka-line); padding-bottom: 20px; }
+	html[data-ka-hero="split"] .ka-home-hero > .wp-block-column:nth-child(1) .ka-hero-card img { height: 420px !important; min-height: 0 !important; border-radius: var(--ka-radius); }
+	html[data-ka-hero="split"] .ka-home-hero > .wp-block-column:nth-child(1) .ka-hero-card__body { position: static; background: none; color: var(--ka-text); padding: 8px 28px 0 0; align-self: center; }
+	html[data-ka-hero="split"] .ka-home-hero > .wp-block-column:nth-child(1) .ka-hero-card__body a { color: var(--ka-text); }
+	html[data-ka-hero="split"] .ka-home-hero > .wp-block-column:nth-child(1) .ka-hero-card__body .wp-block-post-terms a { color: var(--ka-brand) !important; }
+	html[data-ka-hero="split"] .ka-home-hero > .wp-block-column:nth-child(1) .ka-hero-card__body .wp-block-post-title { font-size: 34px !important; line-height: 1.35; font-weight: 900; }
+	html[data-ka-hero="split"] .ka-home-hero > .wp-block-column:nth-child(1) .ka-hero-card__body .wp-block-post-date { color: var(--ka-meta); }
+
+	/* Half: main story on one half, the next two side by side on the other. */
+	html[data-ka-hero="half"] .ka-home-hero > .wp-block-column:nth-child(1) .ka-hero-card { min-height: 380px; }
+	html[data-ka-hero="half"] .ka-home-hero > .wp-block-column:nth-child(1) .ka-hero-card .wp-block-post-featured-image { position: absolute; inset: 0; }
+	html[data-ka-hero="half"] .ka-home-hero > .wp-block-column:nth-child(1) .ka-hero-card img { min-height: 0 !important; }
+
+	/* ---------- News sections (the three-per-row grids next to the sidebar) ---------- */
+	/* Feature: one wide story, then two per row. */
+	html[data-ka-news="feature"] .wp-block-column .wp-block-post-template.columns-3 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+	html[data-ka-news="feature"] .wp-block-column .wp-block-post-template.columns-3 > li:first-child { grid-column: 1 / -1; }
+	html[data-ka-news="feature"] .wp-block-column .wp-block-post-template.columns-3 > li:first-child .wp-block-post-featured-image img { aspect-ratio: 16 / 7 !important; }
+	html[data-ka-news="feature"] .wp-block-column .wp-block-post-template.columns-3 > li:first-child .wp-block-post-title { font-size: 26px !important; }
+	/* List: one story per row, photo beside the headline. */
+	html[data-ka-news="list"] .wp-block-column .wp-block-post-template.columns-3 { display: flex !important; flex-direction: column; gap: 12px !important; }
+	html[data-ka-news="list"] .wp-block-column .wp-block-post-template.columns-3 .ka-post-card { flex-direction: row; gap: 20px; }
+	html[data-ka-news="list"] .wp-block-column .wp-block-post-template.columns-3 .ka-post-card .wp-block-post-featured-image { flex: 0 0 36%; }
+	html[data-ka-news="list"] .wp-block-column .wp-block-post-template.columns-3 .ka-post-card .ka-post-card__body { align-self: center; }
+	html[data-ka-news="list"] .wp-block-column .wp-block-post-template.columns-3 .ka-post-card .wp-block-post-title { font-size: 22px !important; }
+	html[data-ka-news="list"][data-ka-look="daily"] .wp-block-column .wp-block-post-template.columns-3 { gap: 0 !important; }
+	html[data-ka-news="list"][data-ka-look="daily"] .wp-block-column .wp-block-post-template.columns-3 .ka-post-card { padding: 16px 0; }
+	html[data-ka-news="list"][data-ka-look="daily"] .wp-block-column .wp-block-post-template.columns-3 .ka-post-card .ka-post-card__body { padding: 0; }
+
+	/* ---------- Sidebar ---------- */
+	/* Right: the sidebar (and, on the home page, the leagues list) moves to the start side. */
+	html[data-ka-side="right"] :is(.entry-content > .wp-block-group.alignwide > .wp-block-columns, main > .wp-block-columns.alignwide):not(.ka-home-hero) { flex-direction: row-reverse; }
+	html[data-ka-side="right"][data-ka-hero="classic"] .ka-home-hero > .wp-block-column:nth-child(3) { order: -1; }
+	/* Below: news takes the full width, sidebar boxes line up underneath (article pages keep theirs). */
+	html[data-ka-side="below"] body:not(.single) :is(.entry-content > .wp-block-group.alignwide > .wp-block-columns, main > .wp-block-columns.alignwide):not(.ka-home-hero) { display: grid !important; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+	html[data-ka-side="below"] body:not(.single) :is(.entry-content > .wp-block-group.alignwide > .wp-block-columns, main > .wp-block-columns.alignwide):not(.ka-home-hero) > .wp-block-column { width: auto !important; margin: 0 !important; }
+	html[data-ka-side="below"] body:not(.single) :is(.entry-content > .wp-block-group.alignwide > .wp-block-columns, main > .wp-block-columns.alignwide):not(.ka-home-hero) > .wp-block-column:last-child { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
+	html[data-ka-side="below"] body:not(.single) :is(.entry-content > .wp-block-group.alignwide > .wp-block-columns, main > .wp-block-columns.alignwide):not(.ka-home-hero) > .wp-block-column:last-child:has(> :nth-child(2)) { grid-template-columns: minmax(0, 1fr) 300px; }
+	html[data-ka-side="below"] body:not(.single) :is(.entry-content > .wp-block-group.alignwide > .wp-block-columns, main > .wp-block-columns.alignwide):not(.ka-home-hero) > .wp-block-column:last-child > * { margin: 0 !important; }
+	html[data-ka-side="below"] body:not(.single) .ka-trending ol { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); column-gap: 24px; }
+	/* A thin line between the news and the sidebar in the newspaper style. */
+	html[data-ka-look="daily"]:not([data-ka-side="below"]) :is(.entry-content > .wp-block-group.alignwide > .wp-block-columns, main > .wp-block-columns.alignwide):not(.ka-home-hero) > .wp-block-column:last-child { border-inline-start: 1px solid var(--ka-line); padding-inline-start: 24px; }
+	html[data-ka-look="daily"][data-ka-side="right"] :is(.entry-content > .wp-block-group.alignwide > .wp-block-columns, main > .wp-block-columns.alignwide):not(.ka-home-hero) > .wp-block-column:last-child { border-inline-start: 0; padding-inline-start: 0; border-inline-end: 1px solid var(--ka-line); padding-inline-end: 24px; }
+
+	/* ---------- News pages (archives): grid of cards instead of rows ---------- */
+	html[data-ka-archive="grid"] main > .wp-block-columns.alignwide .wp-block-post-template:not(.is-layout-grid) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+	html[data-ka-archive="grid"][data-ka-side="below"] body:not(.single) main > .wp-block-columns.alignwide .wp-block-post-template:not(.is-layout-grid) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+	html[data-ka-archive="grid"] main > .wp-block-columns.alignwide .ka-row-card { flex-direction: column; flex-wrap: nowrap !important; height: 100%; }
+	html[data-ka-archive="grid"] main > .wp-block-columns.alignwide .ka-row-card .wp-block-post-featured-image { flex-basis: auto; width: 100%; }
+}
+
+/* Header and footer logo: room for the Customizer's padding, move and corner settings. */
+:is(.ka-site-header, .ka-site-footer) .wp-block-site-logo { position: relative; box-sizing: content-box; }
+:is(.ka-site-header, .ka-site-footer) .wp-block-site-logo img { height: auto; object-fit: contain; }
+/* Footer logo colour, when it differs from the header's. */
+html[data-ka-flogo="white"] .ka-site-footer .wp-block-site-logo img { filter: brightness(0) invert(1); }
+html[data-ka-flogo="normal"] .ka-site-footer .wp-block-site-logo img { filter: none; }
+
+/* =====================================================================
+   Fonts & text, Cards & photos, Titles & buttons, Reading extras (customizer-design.php).
+   "auto" / default values have no rules here, so nothing changes until an option is changed.
+   ===================================================================== */
+
+/* Text font (new choices) and headline font. */
+html[data-ka-font="almarai"] body { font-family: "Almarai", Tahoma, sans-serif; }
+html[data-ka-font="kufi"] body { font-family: "Noto Kufi Arabic", Tahoma, sans-serif; }
+html[data-ka-font="readex"] body { font-family: "Readex Pro", Tahoma, sans-serif; }
+html[data-ka-font="messiri"] body { font-family: "El Messiri", Tahoma, sans-serif; }
+html[data-ka-font="rubik"] body { font-family: "Rubik", Tahoma, sans-serif; }
+html[data-ka-hfont="plex"] :is(h1, h2, h3, h4, h5, h6, .wp-block-post-title, .ka-section-title) { font-family: "IBM Plex Sans Arabic", Tahoma, sans-serif; }
+html[data-ka-hfont="cairo"] :is(h1, h2, h3, h4, h5, h6, .wp-block-post-title, .ka-section-title) { font-family: "Cairo", Tahoma, sans-serif; }
+html[data-ka-hfont="tajawal"] :is(h1, h2, h3, h4, h5, h6, .wp-block-post-title, .ka-section-title) { font-family: "Tajawal", Tahoma, sans-serif; }
+html[data-ka-hfont="almarai"] :is(h1, h2, h3, h4, h5, h6, .wp-block-post-title, .ka-section-title) { font-family: "Almarai", Tahoma, sans-serif; }
+html[data-ka-hfont="kufi"] :is(h1, h2, h3, h4, h5, h6, .wp-block-post-title, .ka-section-title) { font-family: "Noto Kufi Arabic", Tahoma, sans-serif; }
+html[data-ka-hfont="readex"] :is(h1, h2, h3, h4, h5, h6, .wp-block-post-title, .ka-section-title) { font-family: "Readex Pro", Tahoma, sans-serif; }
+html[data-ka-hfont="messiri"] :is(h1, h2, h3, h4, h5, h6, .wp-block-post-title, .ka-section-title) { font-family: "El Messiri", Tahoma, sans-serif; }
+html[data-ka-hfont="rubik"] :is(h1, h2, h3, h4, h5, h6, .wp-block-post-title, .ka-section-title) { font-family: "Rubik", Tahoma, sans-serif; }
+html[data-ka-hw="500"] :is(h1, h2, h3, h4, h5, h6, .wp-block-post-title, .ka-section-title) { font-weight: 500 !important; }
+html[data-ka-hw="600"] :is(h1, h2, h3, h4, h5, h6, .wp-block-post-title, .ka-section-title) { font-weight: 600 !important; }
+html[data-ka-hw="800"] :is(h1, h2, h3, h4, h5, h6, .wp-block-post-title, .ka-section-title) { font-weight: 800 !important; }
+html[data-ka-hw="900"] :is(h1, h2, h3, h4, h5, h6, .wp-block-post-title, .ka-section-title) { font-weight: 900 !important; }
+
+/* Sidebar width: the news column grows into the space the sidebar leaves (no effect at the default 32%). */
+@media (min-width: 782px) {
+	:is(.entry-content > .wp-block-group.alignwide > .wp-block-columns, main > .wp-block-columns.alignwide):not(.ka-home-hero) > .wp-block-column:first-child:not(:last-child) { flex-grow: 1; }
+}
+
+/* Photo shape. */
+html[data-ka-ratio="32"] :is(.ka-post-card, .ka-row-card, .ka-video) .wp-block-post-featured-image img, html[data-ka-ratio="32"] .ka-news__list img { aspect-ratio: 3 / 2 !important; }
+html[data-ka-ratio="43"] :is(.ka-post-card, .ka-row-card, .ka-video) .wp-block-post-featured-image img, html[data-ka-ratio="43"] .ka-news__list img { aspect-ratio: 4 / 3 !important; }
+html[data-ka-ratio="11"] :is(.ka-post-card, .ka-row-card, .ka-video) .wp-block-post-featured-image img, html[data-ka-ratio="11"] .ka-news__list img { aspect-ratio: 1 !important; }
+html[data-ka-ratio="219"] :is(.ka-post-card, .ka-row-card, .ka-video) .wp-block-post-featured-image img, html[data-ka-ratio="219"] .ka-news__list img { aspect-ratio: 21 / 9 !important; }
+
+/* Card shadow and border. */
+html[data-ka-shadow="none"] :is(.ka-card-pad, .ka-row-card, .ka-post-card) { box-shadow: none !important; }
+html[data-ka-shadow="soft"] :is(.ka-card-pad, .ka-row-card, .ka-post-card) { box-shadow: 0 1px 2px rgba(0, 0, 0, .05), 0 4px 14px rgba(0, 0, 0, .06) !important; }
+html[data-ka-shadow="strong"] :is(.ka-card-pad, .ka-row-card, .ka-post-card) { box-shadow: 0 2px 4px rgba(0, 0, 0, .07), 0 12px 32px rgba(0, 0, 0, .14) !important; }
+html[data-ka-cborder="none"] :is(.ka-card-pad, .ka-row-card, .ka-post-card) { border: 0 !important; }
+html[data-ka-cborder="line"] :is(.ka-card-pad, .ka-row-card, .ka-post-card) { border: 1px solid var(--ka-line) !important; }
+
+/* Card hover. */
+html[data-ka-hover="none"] :is(.ka-post-card, .ka-row-card) .wp-block-post-title a:hover { text-decoration: none; }
+html[data-ka-hover="zoom"] :is(.ka-post-card, .ka-row-card, .ka-hero-card) .wp-block-post-featured-image { overflow: hidden; }
+html[data-ka-hover="zoom"] :is(.ka-post-card, .ka-row-card, .ka-hero-card) .wp-block-post-featured-image img { transition: transform .35s ease; }
+html[data-ka-hover="zoom"] :is(.ka-post-card, .ka-row-card, .ka-hero-card):hover .wp-block-post-featured-image img { transform: scale(1.06); }
+html[data-ka-hover="lift"] :is(.ka-post-card, .ka-row-card) { transition: transform .2s ease, box-shadow .2s ease; }
+html[data-ka-hover="lift"] :is(.ka-post-card, .ka-row-card):hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0, 0, 0, .12) !important; }
+@media (prefers-reduced-motion: reduce) {
+	html[data-ka-hover] :is(.ka-post-card, .ka-row-card, .ka-hero-card), html[data-ka-hover] :is(.ka-post-card, .ka-row-card, .ka-hero-card) img { transition: none !important; transform: none !important; }
+}
+
+/* Section title style: every choice first clears what the card style draws. */
+/* Title accent on the card styles that only have a line under the title row (Classic, Photo, Outlined, Bold, Newspaper) or none (Magazine). Unset = as before. */
+html:is([data-ka-look="classic"], [data-ka-look="photo"], [data-ka-look="outline"]) .ka-section-head { border-bottom-color: var(--ka-accent, var(--wp--preset--color--line)); }
+html:is([data-ka-look="bold"], [data-ka-look="daily"]) .ka-section-head { border-bottom-color: var(--ka-accent, var(--ka-text)); }
+html[data-ka-look="magazine"] .ka-section-head { box-shadow: inset 0 -2px 0 var(--ka-accent, transparent); }
+html[data-ka-sect]:not([data-ka-sect="auto"]) .ka-section-head { box-shadow: none; }
+html[data-ka-sect]:not([data-ka-sect="auto"]) .ka-section-head { border-bottom: 0; }
+html[data-ka-sect]:not([data-ka-sect="auto"]) :is(.ka-section-head h2, .ka-section-head h3, .ka-section-title) { padding: 0; border: 0; background: none; }
+html[data-ka-sect]:not([data-ka-sect="auto"]) :is(.ka-section-head h2, .ka-section-head h3, .ka-section-title)::before,
+html[data-ka-sect]:not([data-ka-sect="auto"]) :is(.ka-section-head h2, .ka-section-head h3, .ka-section-title)::after { content: none; }
+html[data-ka-sect][data-ka-sect="line"] .ka-section-head { border-bottom: 2px solid var(--ka-accent, var(--ka-line)); }
+html[data-ka-sect][data-ka-sect="bar"] .ka-section-head { border-bottom: 1px solid var(--ka-line); }
+html[data-ka-sect][data-ka-sect="bar"] :is(.ka-section-head h2, .ka-section-head h3, .ka-section-title)::after { content: ""; display: block; width: 44px; height: 3px; margin-top: 8px; border-radius: 2px; background: var(--ka-accent, var(--ka-brand)); }
+html[data-ka-sect][data-ka-sect="side"] :is(.ka-section-head h2, .ka-section-head h3, .ka-section-title) { padding-inline-start: 12px; border-inline-start: 4px solid var(--ka-accent, var(--ka-brand)); line-height: 1.3; }
+html[data-ka-sect][data-ka-sect="block"] .ka-section-head { border-bottom: 2px solid var(--ka-accent, var(--ka-brand)); padding-bottom: 0; }
+html[data-ka-sect][data-ka-sect="block"] :is(.ka-section-head h2, .ka-section-head h3) { display: inline-block; padding: 4px 14px; border-radius: 6px 6px 0 0; background: var(--ka-accent, var(--ka-brand)); color: var(--ka-on-brand) !important; }
+html[data-ka-sect][data-ka-sect="block"] .ka-section-title:not(.ka-section-head *) { display: inline-block; padding: 3px 12px; border-radius: 6px; background: var(--ka-accent, var(--ka-brand)); color: var(--ka-on-brand) !important; }
+
+/* "More" links. */
+html[data-ka-more="button"] .ka-more-link a { display: inline-block; padding: 3px 12px; border: 1px solid var(--ka-line); border-radius: 99px; font-size: 13px; text-decoration: none; }
+html[data-ka-more="button"] .ka-more-link a:hover { border-color: var(--ka-accent, var(--ka-brand)); }
+html[data-ka-more="plain"] .ka-more-link a::after { content: none; }
+
+/* Buttons. */
+html[data-ka-btn="square"] :is(.wp-element-button, .wp-block-button__link, .ka-btn, .wp-block-search__button, .ka-cookie button) { border-radius: 0 !important; }
+html[data-ka-btn="rounded"] :is(.wp-element-button, .wp-block-button__link, .ka-btn, .wp-block-search__button, .ka-cookie button) { border-radius: 8px !important; }
+html[data-ka-btn="pill"] :is(.wp-element-button, .wp-block-button__link, .ka-btn, .wp-block-search__button, .ka-cookie button) { border-radius: 99px !important; }
+html[data-ka-btnfill="filled"] .ka-btn--ghost { background: var(--ka-brand); color: var(--ka-on-brand); border-color: transparent; }
+html[data-ka-btnfill="outline"] :is(.wp-element-button, .wp-block-button__link, .ka-btn--brand):not(.wp-block-search__button) { background: transparent !important; color: var(--ka-text) !important; border: 2px solid var(--ka-brand) !important; }
+
+/* Reading extras: breadcrumbs, progress bar, back-to-top, moon button. */
+.ka-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 4px; font-size: 13px; color: var(--wp--preset--color--meta, #767676); }
+.ka-crumbs a { color: inherit; }
+.ka-crumbs a:hover { color: var(--ka-text); text-decoration: underline; }
+.ka-crumbs [aria-current] { max-width: 40ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ka-progress { position: fixed; inset-inline: 0; top: var(--wp-admin--admin-bar--height, 0px); z-index: 60; height: 3px; pointer-events: none; }
+.ka-progress span { display: block; height: 100%; background: var(--ka-accent, var(--ka-brand)); transform: scaleX(0); transform-origin: right; will-change: transform; }
+.ka-totop { position: fixed; bottom: 20px; left: 20px; z-index: 90; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--ka-surface); color: var(--ka-text); box-shadow: 0 4px 16px rgba(0, 0, 0, .18); cursor: pointer; opacity: 0; transform: translateY(10px); transition: opacity .2s, transform .2s; }
+.ka-totop.is-on { opacity: 1; transform: none; }
+.ka-totop[hidden] { display: none; }
+.ka-dark-btn { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; }
+.ka-dark-btn:hover { background: rgba(127, 127, 127, .15); }
+.ka-dark-btn--float { position: fixed; bottom: 72px; left: 20px; z-index: 90; width: 44px; height: 44px; background: var(--ka-surface); color: var(--ka-text); box-shadow: 0 4px 16px rgba(0, 0, 0, .18); }
+.ka-dark-btn__sun, html.ka-dark .ka-dark-btn__moon { display: none; }
+html.ka-dark .ka-dark-btn__sun { display: block; }
+@media (max-width: 767px) { .ka-totop { bottom: 14px; left: 14px; } }
+
+/* Dark mode (Reading extras): the dark colours win over the colour settings while it is on. */
+html.ka-dark:root {
+	color-scheme: dark;
+	--wp--preset--color--page: #0f141a;
+	--wp--preset--color--base: #171d25;
+	--wp--preset--color--contrast: #e6edf3;
+	--wp--preset--color--muted: #a6b0bd;
+	--wp--preset--color--meta: #8b949e;
+	--wp--preset--color--chip: #222a33;
+	--wp--preset--color--line: #2f3741;
+	--wp--preset--color--brand-tint: #2b2611;
+	--wp--preset--color--brand-dark: #f0cf4a;
+	--ka-line: rgba(255, 255, 255, .1);
+}
+html.ka-dark .ka-ad__box { background: #1c2128; border-color: #30363d; color: #8b949e; }
+html.ka-dark .ka-cookie { background: #171d25; }
+
+/* =====================================================================
+   Core 3.3.0: options from the full Customizer list (analysis/customizer-options.md).
+   Default values have no rules.
+   ===================================================================== */
+
+/* Layout: boxed site, cards per row, background pattern and image. */
+@media (min-width: 1024px) {
+	html[data-ka-boxed="on"] body { background-color: var(--ka-outer, #dde1e6); }
+	html[data-ka-boxed="on"] .wp-site-blocks { max-width: calc(var(--wp--style--global--wide-size, 1312px) + 64px); margin: 24px auto; overflow: clip; border-radius: var(--ka-radius); background: var(--wp--preset--color--page, #f5f5f5); box-shadow: 0 4px 30px rgba(0, 0, 0, .08); }
+	html[data-ka-boxed="on"] .ka-site-header { top: calc(var(--wp-admin--admin-bar--height, 0px)); }
+}
+@media (min-width: 782px) {
+	html[data-ka-cols="2"] .wp-block-post-template.columns-3 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+	html[data-ka-cols="4"] .wp-block-post-template.columns-3 { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+}
+html[data-ka-bgpat="dots"] body { background-image: radial-gradient(rgba(0, 0, 0, .07) 1px, transparent 1.4px); background-size: 18px 18px; }
+html[data-ka-bgpat="lines"] body { background-image: repeating-linear-gradient(90deg, rgba(0, 0, 0, .025) 0 60px, transparent 60px 120px); }
+html[data-ka-bgpat="soft"] body { background-image: radial-gradient(1200px 420px at 50% -120px, color-mix(in srgb, var(--ka-brand) 22%, transparent), transparent 70%); background-repeat: no-repeat; }
+html[data-ka-bgfix="fixed"] body { background-attachment: fixed; }
+html[data-ka-bgfix="cover"] body { background-size: cover; background-repeat: no-repeat; background-position: center top; }
+body { background-position: center top; }
+
+/* Menu weight. */
+html[data-ka-mw="400"] .ka-site-header .wp-block-navigation-item__content { font-weight: 400; }
+html[data-ka-mw="600"] .ka-site-header .wp-block-navigation-item__content { font-weight: 600; }
+html[data-ka-mw="800"] .ka-site-header .wp-block-navigation-item__content { font-weight: 800; }
+
+/* Cards: summary lines, reading time and author, category label style. */
+:is(.ka-post-card, .ka-row-card) .wp-block-post-excerpt__excerpt { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--ka-xlines, 4); overflow: hidden; }
+.wp-block-post-date :is(.ka-rtime, .ka-card-author)::before { content: "·"; margin-inline: 6px; opacity: .6; }
+html[data-ka-catstyle="text"] :is(.ka-post-card, .ka-row-card) .wp-block-post-terms a { padding: 0; background: none; color: var(--ka-brand); font-weight: 700; }
+html[data-ka-catstyle="chip"] :is(.ka-post-card, .ka-row-card) .wp-block-post-terms a { display: inline-block; padding: 1px 9px; border-radius: 999px; background: var(--ka-brand); color: var(--ka-on-brand); font-weight: 700; font-size: 12px; }
+html[data-ka-catstyle="photo"] :is(.ka-post-card, .ka-row-card) { position: relative; }
+html[data-ka-catstyle="photo"] :is(.ka-post-card, .ka-row-card):has(.wp-block-post-featured-image img) .wp-block-post-terms { position: absolute; top: 10px; inset-inline-start: 10px; z-index: 2; margin: 0; }
+html[data-ka-catstyle="photo"] :is(.ka-post-card, .ka-row-card) .wp-block-post-terms a { display: inline-block; padding: 2px 10px; border-radius: 999px; background: var(--ka-brand); color: var(--ka-on-brand); font-weight: 700; font-size: 12px; box-shadow: 0 2px 6px rgba(0, 0, 0, .2); }
+
+/* Section title icon. */
+html:root[data-ka-ticon]:not([data-ka-ticon="none"]) :is(.ka-section-head h2, .ka-section-head h3, .ka-section-title)::before { display: inline-block; margin-inline-end: 8px; width: auto; height: auto; border: 0; border-radius: 0; background: none; vertical-align: baseline; }
+html:root[data-ka-ticon="ball"] :is(.ka-section-head h2, .ka-section-head h3, .ka-section-title)::before { content: "⚽"; }
+html:root[data-ka-ticon="trophy"] :is(.ka-section-head h2, .ka-section-head h3, .ka-section-title)::before { content: "🏆"; }
+html:root[data-ka-ticon="dot"] :is(.ka-section-head h2, .ka-section-head h3, .ka-section-title)::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--ka-accent, var(--ka-brand)); vertical-align: middle; }
+
+/* Button size. */
+html[data-ka-bsize="sm"] :is(.wp-element-button, .wp-block-button__link, .ka-btn) { padding: 6px 14px !important; font-size: 13px !important; }
+html[data-ka-bsize="lg"] :is(.wp-element-button, .wp-block-button__link, .ka-btn) { padding: 13px 26px !important; font-size: 17px !important; }
+
+/* Back-to-top corner and shape. */
+html[data-ka-tside="right"] .ka-totop, html[data-ka-tside="right"] .ka-dark-btn--float { left: auto; right: 20px; }
+html[data-ka-tshape="square"] .ka-totop { border-radius: 12px; }
+
+/* Header: shrink on scroll (front.js adds ka-scrolled), current page mark, bottom edge. */
+html[data-ka-hshrink="on"] .ka-site-header > .alignwide, html[data-ka-hshrink="on"] .ka-site-header .wp-block-site-logo img { transition: padding .2s, width .2s, max-height .2s; }
+html[data-ka-hshrink="on"].ka-scrolled .ka-site-header > .alignwide { padding-top: 0 !important; padding-bottom: 0 !important; }
+html[data-ka-hshrink="on"].ka-scrolled .ka-site-header .wp-block-navigation-item__content { padding-top: 12px; padding-bottom: 12px; }
+html[data-ka-hshrink="on"].ka-scrolled .ka-site-header .wp-block-site-logo img { max-height: 36px; width: auto !important; }
+html[data-ka-mmark="line"] .ka-site-header :is(.current-menu-item > .wp-block-navigation-item__content, [aria-current="page"]) { box-shadow: inset 0 -3px 0 var(--ka-brand); }
+html[data-ka-mmark="pill"] .ka-site-header :is(.current-menu-item > .wp-block-navigation-item__content, [aria-current="page"]) { padding-inline: 12px; border-radius: 999px; background: color-mix(in srgb, var(--ka-brand) 18%, transparent); }
+html[data-ka-mmark="none"] .ka-site-header :is(.current-menu-item > .wp-block-navigation-item__content, [aria-current="page"]) { box-shadow: none; background: none; text-decoration: none; }
+html[data-ka-hline="none"] .ka-site-header { box-shadow: none !important; border-bottom: 0 !important; }
+html[data-ka-hline="line"] .ka-site-header { box-shadow: none !important; border-bottom: 1px solid var(--ka-line) !important; }
+html[data-ka-hline="brand"] .ka-site-header { box-shadow: none !important; border-bottom: 3px solid var(--ka-brand) !important; }
+html[data-ka-hline="shadow"] .ka-site-header { border-bottom: 0 !important; box-shadow: 0 4px 18px rgba(0, 0, 0, .1) !important; }
+.ka-hb-date { margin: 0; font-size: 13px; white-space: nowrap; opacity: .85; }
+
+/* News ticker (header item and home page bar). */
+.ka-ticker { display: flex; align-items: stretch; min-width: 0; max-width: 100%; overflow: hidden; border-radius: 8px; background: var(--ka-surface); box-shadow: 0 0 0 1px var(--ka-line); font-size: 14px; }
+.wp-block-post-content > .ka-ticker, .ka-ps + .ka-ticker { margin-block: 12px; }
+.ka-ticker__label { flex: none; display: flex; align-items: center; padding: 6px 12px; background: var(--ka-loss, #c2292b); color: #fff; font-weight: 700; }
+.ka-ticker__viewport { flex: 1; min-width: 0; overflow: hidden; display: flex; align-items: center; }
+.ka-ticker__track { display: flex; width: max-content; animation: ka-ticker 40s linear infinite; }
+.ka-ticker:hover .ka-ticker__track, .ka-ticker:focus-within .ka-ticker__track { animation-play-state: paused; }
+.ka-ticker__set { display: flex; }
+.ka-ticker__set a { padding: 6px 18px; color: var(--ka-text); text-decoration: none; white-space: nowrap; }
+.ka-ticker__set a + a { border-inline-start: 1px solid var(--ka-line); }
+.ka-ticker__set a:hover { color: var(--ka-brand); }
+@keyframes ka-ticker { from { transform: translateX(0); } to { transform: translateX(50%); } }
+@media (prefers-reduced-motion: reduce) { .ka-ticker__track { animation: none; } .ka-ticker__viewport { overflow-x: auto; } }
+.ka-site-header .ka-ticker { flex: 1 1 320px; }
+
+/* Match lists: league name rows. */
+html[data-ka-lhead="band"] .ka-ps--list .prolig { background: var(--ka-chip, #f0f0f0) !important; padding-top: 10px !important; }
+html[data-ka-lhead="brand"] .ka-ps--list .prolig { background: var(--ka-brand) !important; padding-top: 10px !important; }
+html[data-ka-lhead="brand"] .ka-ps--list .prolig > :is(a, span) { color: var(--ka-on-brand) !important; }
+html[data-ka-lhead="line"] .ka-ps--list .prolig { border-inline-start: 4px solid var(--ka-brand); padding-top: 10px !important; }
+
+/* Article: sidebar, quotes, subheadings, caption, related links in the text. */
+@media (min-width: 782px) {
+	html[data-ka-aside="hide"] body.single-post main > .wp-block-columns > .wp-block-column:last-child { display: none; }
+	html[data-ka-aside="hide"] body.single-post main > .wp-block-columns > .wp-block-column:first-child { flex-basis: 100% !important; }
+}
+html[data-ka-quote="line"] .wp-block-post-content :is(blockquote, .wp-block-quote) { margin-inline: 0; padding: 4px 16px; border: 0; border-inline-start: 4px solid var(--ka-brand); background: none; }
+html[data-ka-quote="box"] .wp-block-post-content :is(blockquote, .wp-block-quote) { margin-inline: 0; padding: 16px 20px; border: 0; border-radius: var(--ka-radius); background: var(--ka-chip, #f3f3f3); }
+html[data-ka-quote="mark"] .wp-block-post-content :is(blockquote, .wp-block-quote) { position: relative; margin-inline: 0; padding: 18px 20px 12px 20px; padding-inline-start: 56px; border: 0; font-size: 1.1em; font-weight: 600; }
+html[data-ka-quote="mark"] .wp-block-post-content :is(blockquote, .wp-block-quote)::before { content: "”"; position: absolute; top: -8px; inset-inline-start: 4px; color: var(--ka-brand); font-size: 72px; line-height: 1; font-family: Georgia, serif; }
+html[data-ka-h2s="line"] .wp-block-post-content h2 { padding-bottom: 8px; border-bottom: 2px solid var(--ka-line); }
+html[data-ka-h2s="bar"] .wp-block-post-content h2 { padding-inline-start: 12px; border-inline-start: 4px solid var(--ka-brand); }
+.ka-photo-caption { margin-top: 6px; color: var(--ka-meta); font-size: 13px; text-align: center; }
+.ka-inline-related { margin: 20px 0; padding: 14px 18px; border-radius: var(--ka-radius); border-inline-start: 4px solid var(--ka-brand); background: var(--ka-chip, #f4f4f4); }
+.ka-inline-related strong { display: block; margin-bottom: 6px; }
+.ka-inline-related ul { margin: 0; padding-inline-start: 18px; }
+.ka-inline-related li + li { margin-top: 4px; }
+
+/* Footer: zones stacked, bottom row, top border. */
+.ka-site-footer { border-top-style: solid; border-top-width: 0; }
+@media (min-width: 1024px) {
+	html[data-ka-fflow="stack"] .ka-site-footer .ka-hb--desktop { display: flex !important; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+}
+/* Bottom row centred (one column), optionally with a line above. A footer without a bottom row gets the copyright on its own line at the bottom instead. */
+html:is([data-ka-fbottom="center"], [data-ka-fbottom="line"]) .ka-site-footer .ka-hb-row--bottom { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+html:is([data-ka-fbottom="center"], [data-ka-fbottom="line"]) .ka-site-footer .ka-hb-row--bottom .ka-hb-zone { align-items: center; }
+html:is([data-ka-fbottom="center"], [data-ka-fbottom="line"]) .ka-site-footer .ka-hb-row--bottom .ka-hb-zone:empty { display: none; }
+html[data-ka-fbottom="line"] .ka-site-footer .ka-hb-row--bottom { padding-top: 16px; border-top: 1px solid var(--ka-line); }
+html:is([data-ka-fbottom="center"], [data-ka-fbottom="line"]) .ka-site-footer:not(:has(.ka-hb-row--bottom)) .ka-hb--desktop .ka-hb-zone:has(> .ka-copyright) { grid-column: 1 / -1; align-items: center; text-align: center; }
+html[data-ka-fbottom="line"] .ka-site-footer:not(:has(.ka-hb-row--bottom)) .ka-hb--desktop .ka-hb-zone:has(> .ka-copyright) { padding-top: 16px; border-top: 1px solid var(--ka-line); }
+
+/* Cookie banner as a corner box. */
+@media (min-width: 600px) {
+	html[data-ka-ckpos="corner"] .ka-cookie { inset-inline: auto 20px; left: 20px; right: auto; bottom: 20px; max-width: 380px; flex-direction: column; align-items: stretch; box-shadow: 0 8px 30px rgba(0, 0, 0, .18); }
+}
+/* As a bar only the top corners round. */
+@media (min-width: 600px) { html:not([data-ka-ckpos="corner"]) .ka-cookie { border-bottom-left-radius: 0 !important; border-bottom-right-radius: 0 !important; } }
+@media (max-width: 599px) { .ka-cookie { border-bottom-left-radius: 0 !important; border-bottom-right-radius: 0 !important; } }
+
+/* Sidebar. */
+@media (min-width: 782px) {
+	html[data-ka-sstick="on"] aside.wp-block-template-part { position: sticky; top: calc(var(--wp-admin--admin-bar--height, 0px) + var(--ka-header-h, 64px) + 16px); }
+	html[data-ka-sstick="on"] aside.wp-block-template-part .ka-ad--skyscraper { position: static; }
+}
+html[data-ka-swt="band"] aside.wp-block-template-part .ka-section-title { margin: -16px -16px 12px; padding: 10px 16px; border-radius: var(--ka-radius) var(--ka-radius) 0 0; background: var(--ka-brand); color: var(--ka-on-brand); }
+html[data-ka-swt="line"] aside.wp-block-template-part .ka-section-title { padding-bottom: 8px; border-bottom: 2px solid var(--ka-brand); }
+html[data-ka-tnum="circle"] .ka-trending__num { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ka-brand); color: var(--ka-on-brand); font-size: 14px; -webkit-text-stroke: 0; }
+html[data-ka-tnum="big"] .ka-trending__num { color: transparent; -webkit-text-stroke: 1.5px var(--ka-brand); font-size: 28px; font-weight: 800; background: none; }
+html[data-ka-tnum="none"] .ka-trending__num { display: none; }
+
+/* League tables: zone marks, short columns, header colour and row height.
+   Two kinds of table: the site's own (.ka-table, real rows) and the free ProScores widget's
+   (div rows .prostandingsPdrow with span cells, header row .prostandingsTHP). */
+.ka-table tr.is-up, .ka-ps-table .prostandingsPdrow:nth-child(-n+4 of .prostandingsPdrow) { --ka-zone: var(--ka-zone-up, var(--ka-win)); }
+.ka-table tr.is-down, .ka-ps-table .prostandingsPdrow:nth-last-child(-n+3 of .prostandingsPdrow) { --ka-zone: var(--ka-zone-down, var(--ka-loss)); }
+.ka-table tr.is-up .ka-table__pos, .ka-table tr.is-down .ka-table__pos { box-shadow: inset -3px 0 0 var(--ka-zone); }
+html[data-ka-zones="bar"] .ka-ps-table .prostandingsPdrow:is(:nth-child(-n+4 of .prostandingsPdrow), :nth-last-child(-n+3 of .prostandingsPdrow)) > .prostandingsPos { box-shadow: inset -3px 0 0 var(--ka-zone); }
+html[data-ka-zones="row"] :is(.ka-table tr.is-up, .ka-table tr.is-down) td,
+html[data-ka-zones="row"] .ka-ps-table .prostandingsPdrow:is(:nth-child(-n+4 of .prostandingsPdrow), :nth-last-child(-n+3 of .prostandingsPdrow)) > span { background: color-mix(in srgb, var(--ka-zone) 12%, transparent) !important; }
+html[data-ka-zones="row"] .ka-ps-table .prostandingsPdrow:is(:nth-child(-n+4 of .prostandingsPdrow), :nth-last-child(-n+3 of .prostandingsPdrow)) > .prostandingsPos { box-shadow: inset -3px 0 0 var(--ka-zone); }
+html[data-ka-zones="none"] .ka-table :is(tr.is-up, tr.is-down) .ka-table__pos { box-shadow: none; }
+/* Short: hide won, drawn, lost, goals for and goals against (the small home-page tables are short already). */
+html[data-ka-tcols="short"] .ka-table :is(th, td):is(:nth-child(4), :nth-child(5), :nth-child(6), :nth-child(7), :nth-child(8)) { display: none; }
+html[data-ka-tcols="short"] .ka-ps-table:not(.ka-ps-table--compact) :is(.prostandingsNuw, .prostandingsNud, .prostandingsNul, .prostandingsNugf, .prostandingsNuga, .prostandingsTHP > span:nth-child(n+6):nth-child(-n+10)) { display: none; }
+/* Row height (--ka-trow) comes from the Customizer only when it is changed; the fallbacks are today's sizes. */
+.ka-table td { padding-top: var(--ka-trow, 9px); padding-bottom: var(--ka-trow, 9px); }
+.ka-table th { padding-top: var(--ka-trow, 10px); padding-bottom: var(--ka-trow, 10px); }
+.ka-ps-table:not(.ka-ps-table--compact) .prostandingsPdrow > span { height: calc(30px + 2 * var(--ka-trow, 8px)); }
+.ka-ps-table--compact .prostandingsPdrow > span { padding-top: max(0px, calc(var(--ka-trow, 8px) - 8px)); padding-bottom: max(0px, calc(var(--ka-trow, 8px) - 8px)); }
+
+/* News pages: title band, "load more" (front.js). */
+html[data-ka-atitle="band"] main > .wp-block-query-title { padding: 16px 20px; border-radius: var(--ka-radius); background: var(--ka-surface); box-shadow: 0 0 0 1px var(--ka-line); }
+html[data-ka-atitle="brand"] main > .wp-block-query-title { padding: 16px 20px; border-radius: var(--ka-radius); background: var(--ka-brand); color: var(--ka-on-brand); }
+html[data-ka-pager="more"] .wp-block-query-pagination.ka-has-more { display: none; }
+.ka-load-more { display: flex; justify-content: center; margin: 20px 0; }
+.ka-load-more button { min-width: 200px; }
+
+/* Search box shape. */
+html[data-ka-sbox="round"] main .wp-block-search__inside-wrapper, html[data-ka-sbox="round"] main .wp-block-search__input, html[data-ka-sbox="round"] main .wp-block-search__button { border-radius: 999px !important; }
+html[data-ka-sbox="square"] main .wp-block-search__inside-wrapper, html[data-ka-sbox="square"] main .wp-block-search__input, html[data-ka-sbox="square"] main .wp-block-search__button { border-radius: 0 !important; }
+.ka-404-latest { margin-top: 24px; }
+
+/* Sharing: open row and styles. */
+.ka-share--row .ka-share__menu { position: static; display: flex; flex-direction: row; flex-wrap: wrap; min-width: 0; gap: 6px; padding: 0; border: 0; box-shadow: none; background: none; }
+.ka-share--row .ka-share__menu > * { display: inline-flex; align-items: center; padding: 6px 12px; border: 1px solid var(--ka-line); border-radius: 8px; background: var(--ka-surface); color: var(--ka-text); font-size: 13px; text-decoration: none; cursor: pointer; }
+html[data-ka-shstyle="pill"] .ka-share__menu > * { border-radius: 999px !important; }
+html[data-ka-shstyle="square"] .ka-share__menu > * { border-radius: 0 !important; }
+html[data-ka-shcolor="brand"] .ka-share__menu > .ka-share__wa { background: #25d366 !important; border-color: #25d366 !important; color: #fff !important; }
+html[data-ka-shcolor="brand"] .ka-share__menu > .ka-share__x { background: #000 !important; border-color: #000 !important; color: #fff !important; }
+html[data-ka-shcolor="brand"] .ka-share__menu > .ka-share__fb { background: #1877f2 !important; border-color: #1877f2 !important; color: #fff !important; }
+html[data-ka-shcolor="brand"] .ka-share__menu > .ka-share__tg { background: #229ed9 !important; border-color: #229ed9 !important; color: #fff !important; }
+
+/* Phone bottom bar. */
+.ka-phonebar { display: none; }
+@media (max-width: 781px) {
+	.ka-phonebar { position: fixed; inset-inline: 0; bottom: 0; z-index: 95; display: flex; justify-content: space-around; padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); background: var(--ka-surface); box-shadow: 0 -2px 14px rgba(0, 0, 0, .1); }
+	.ka-phonebar a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 0; color: var(--ka-meta); font-size: 11px; font-weight: 600; text-decoration: none; }
+	.ka-phonebar a.is-active { color: var(--ka-brand); }
+	body.has-ka-phonebar { padding-bottom: 64px; }
+	body.has-ka-phonebar :is(.ka-totop, .ka-dark-btn--float) { bottom: 84px; }
+	body.has-ka-phonebar .ka-cookie { bottom: 64px; }
+	/* The bar replaces the footer on phones (owner, 2026-12-03). */
+	body.has-ka-phonebar .ka-site-footer { display: none !important; }
+}
+
+/* Draw colour: the score of finished drawn matches in the ProScores lists (only when the Draw colour is changed). */
+.promac[klass="ft"] pro_score:is([evs="0"][deps="0"], [evs="1"][deps="1"], [evs="2"][deps="2"], [evs="3"][deps="3"], [evs="4"][deps="4"], [evs="5"][deps="5"], [evs="6"][deps="6"], [evs="7"][deps="7"], [evs="8"][deps="8"], [evs="9"][deps="9"]) { color: var(--ka-draw-on); }
+
+
+/* ==== Portal look (Card and title style "portal", ready design "Sports Portal") ==== */
+html[data-ka-look="portal"] { --ka-pt-bar: color-mix(in srgb, var(--ka-text) 9%, var(--ka-surface)); --ka-pt-more: var(--ka-brand); }
+/* Cards: square, thin border, no shadow. */
+html[data-ka-look="portal"] :is(.ka-post-card, .ka-row-card, .ka-card-pad, .ka-ps-table, .ka-trending) { border-radius: 0; box-shadow: none; border: 1px solid var(--ka-line); }
+html[data-ka-look="portal"] .ka-post-card { position: relative; overflow: hidden; padding: 0; }
+html[data-ka-look="portal"] .ka-post-card .ka-post-card__body { padding: 10px 12px 12px; }
+html[data-ka-look="portal"] :is(.ka-post-card, .ka-row-card) .wp-block-post-featured-image :is(img, a) { border-radius: 0; }
+html[data-ka-look="portal"] .ka-post-card .wp-block-post-title { font-weight: 600; line-height: 1.8; }
+html[data-ka-look="portal"] .ka-post-card .wp-block-post-title a { color: var(--ka-text); }
+/* Category in a black label on the photo's corner. */
+html[data-ka-look="portal"][data-ka-catstyle="auto"] .ka-post-card:has(.wp-block-post-featured-image img) .wp-block-post-terms { position: absolute; top: 0; inset-inline-start: 0; z-index: 2; margin: 0; }
+html[data-ka-look="portal"][data-ka-catstyle="auto"] :is(.ka-post-card, .ka-row-card) .wp-block-post-terms a { display: inline-block; padding: 3px 10px; border-radius: 0; background: var(--ka-text); color: var(--ka-surface); font-size: 12px; font-weight: 600; text-decoration: none; }
+/* Date | time under the title. */
+.ka-pd-time { display: none; }
+html[data-ka-look="portal"] :is(.ka-post-card, .ka-row-card) .ka-pd-time { display: inline; }
+html[data-ka-look="portal"] :is(.ka-post-card, .ka-row-card) .ka-pd-time::before { content: ""; display: inline-block; width: 1px; height: .9em; margin: 0 8px; background: var(--ka-meta); vertical-align: -1px; }
+/* Section titles: grey bar with a dark edge, blue "more" button. */
+html[data-ka-look="portal"][data-ka-sect="auto"] .ka-section-head { align-items: stretch; padding: 0; border-bottom: 0; border-inline-start: 4px solid var(--ka-accent, var(--ka-text)); background: var(--ka-pt-bar); }
+html[data-ka-look="portal"][data-ka-sect="auto"] .ka-section-head :is(h2, h3) { padding: 6px 12px; line-height: 1.6; }
+html[data-ka-look="portal"][data-ka-more="auto"] .ka-section-head .ka-more-link { display: flex; margin: 0; }
+html[data-ka-look="portal"][data-ka-more="auto"] .ka-more-link a { display: flex; align-items: center; padding: 6px 14px; background: var(--ka-pt-more); color: #fff !important; font-weight: 600; text-decoration: none; }
+html[data-ka-look="portal"][data-ka-more="auto"] .ka-more-link a::after { content: "←"; margin-inline-start: 6px; }
+/* Most read: numbered titles in a box with a blue top edge. */
+html[data-ka-look="portal"] .ka-trending { border-top: 4px solid var(--ka-accent, var(--ka-brand)); border-radius: 6px; }
+html[data-ka-look="portal"] .ka-trending li + li { border-top: 0; }
+html[data-ka-look="portal"] :is(.ka-trending__img, .ka-trending__body .ka-kicker, .ka-trending__body .ka-meta) { display: none; }
+html[data-ka-look="portal"] .ka-trending__body strong { font-weight: 400; font-size: 14px; line-height: 1.7; }
+html[data-ka-look="portal"][data-ka-tnum="auto"] .ka-trending__num { display: grid; place-items: center; width: 32px; height: 32px; background: var(--ka-pt-bar); color: var(--ka-brand); font-size: 17px; font-weight: 400; }
+/* Competitions page: region bars and tiles. */
+.ka-complist__gh { display: none; }
+html[data-ka-look="portal"] .ka-complist--grid { padding: 0; background: none; }
+html[data-ka-look="portal"] .ka-complist--grid ul { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px; }
+html[data-ka-look="portal"] .ka-complist__gh { display: block; grid-column: 1 / -1; margin-top: 12px; padding: 8px 14px; border-radius: 6px; background: var(--ka-text); color: var(--ka-surface); font-size: 16px; font-weight: 600; }
+html[data-ka-look="portal"] .ka-complist__gh:first-child { margin-top: 0; }
+html[data-ka-look="portal"] .ka-complist--grid a { flex-direction: column; justify-content: center; gap: 14px; min-height: 140px; padding: 20px 10px; border: 1px solid var(--ka-line); border-radius: 6px; background: var(--ka-surface); text-align: center; font-weight: 500; }
+html[data-ka-look="portal"] .ka-complist--grid a:hover { border-color: var(--ka-brand); background: var(--ka-surface); }
+html[data-ka-look="portal"] .ka-complist--grid .ka-comp-icon { width: 56px; height: 56px; font-size: 40px; }
+html[data-ka-look="portal"] .ka-complist--grid a small { display: none; }
+/* Match strip: centred day tabs, "all matches" button, league above each match. */
+.ka-ps__all { display: none; }
+html[data-ka-look="portal"] .ka-ps__top { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+html[data-ka-look="portal"] .ka-ps__top .ka-ps__days { flex: 0 1 auto; gap: 4px; margin: 0 auto; border: 0; background: none; overflow: visible; }
+html[data-ka-look="portal"] .ka-ps__day { flex: none; padding: 7px 18px; border: 0; border-radius: 5px; color: var(--ka-brand); font-weight: 600; }
+html[data-ka-look="portal"] .ka-ps__day:hover { background: var(--ka-surface); }
+html[data-ka-look="portal"] .ka-ps__day.is-active { background: var(--ka-surface); color: var(--ka-text); }
+html[data-ka-look="portal"] .ka-ps__day:not(.ka-ps__day--live)::before { content: "مباريات "; }
+html[data-ka-look="portal"] .ka-ps__all { display: inline-flex; align-items: center; gap: 6px; flex: none; order: -1; padding: 7px 14px; border-radius: 5px; background: var(--ka-brand); color: var(--ka-on-brand) !important; font-size: 14px; font-weight: 600; text-decoration: none !important; }
+html[data-ka-look="portal"] .ka-ps__all::after { content: "‹"; font-size: 18px; line-height: 1; }
+html[data-ka-look="portal"] .ka-ps--strip .ka-strip__cards > .ka-arrow { width: 36px; border-radius: 0; background: var(--ka-brand); color: var(--ka-on-brand); font-size: 30px; box-shadow: none; }
+html[data-ka-look="portal"] .ka-ps--strip .prolig { display: none !important; }
+html[data-ka-look="portal"] .ka-ps--strip .ka-ps__track proscores_container { min-height: 150px; }
+html[data-ka-look="portal"] .ka-ps--strip .promac { flex: 0 0 250px; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); grid-template-areas: "lg lg lg" "home sc away" "home st away"; align-content: start; align-items: start; row-gap: 6px; column-gap: 8px; padding: 10px 12px !important; font-weight: 400; }
+html[data-ka-look="portal"] .ka-ps--strip .promac::before { content: attr(data-ka-lg); grid-area: lg; margin-bottom: 4px; overflow: hidden; font-size: 13px; font-weight: 600; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
+html[data-ka-look="portal"] .ka-ps--strip :is(pro_home, pro_away) { display: flex !important; flex-direction: column; align-items: center; gap: 6px; font-size: 13px; line-height: 1.4; text-align: center !important; white-space: normal; }
+html[data-ka-look="portal"] .ka-ps--strip .ka-ps-crest { width: 36px; height: 36px; margin: 0; }
+html[data-ka-look="portal"] .ka-ps--strip pro_score { display: flex !important; grid-area: sc; justify-content: center; gap: 22px; padding-top: 8px !important; font-size: 15px; font-weight: 600; }
+html[data-ka-look="portal"] .ka-ps--strip .promac pro_score::before, html[data-ka-look="portal"] .ka-ps--strip .promac pro_score::after { min-width: 0; font-weight: 600; }
+html[data-ka-look="portal"] .ka-ps--strip pro_saat { grid-area: st; justify-self: center; padding: 0 12px !important; border: 1px solid var(--ka-brand); color: var(--ka-brand) !important; font-size: 11px; line-height: 1.7; text-align: center !important; white-space: nowrap; }
+html[data-ka-look="portal"] .ka-ps--strip .promac[klass*="saat"] pro_saat { padding: 0 !important; border: 0; font-size: 0; }
+html[data-ka-look="portal"] .ka-ps--strip .promac[klass*="saat"] pro_saat::before { content: "لم تبدأ"; display: inline-block; padding: 0 12px; border: 1px solid var(--ka-brand); color: var(--ka-brand); font-size: 11px; }
+html[data-ka-look="portal"] .ka-ps--strip .promac[klass*="saat"] pro_saat::after { content: attr(v); display: block; margin-top: 4px; color: var(--ka-text); font-size: 13px; }
+html[data-ka-look="portal"] .ka-ps--strip .promac[klass*="live"] pro_saat { border-color: var(--ka-loss); background: var(--ka-loss); color: #fff !important; }
+/* Computers: the cards share the strip width evenly (whole cards only) and their content sits in the middle, as on phones. */
+html[data-ka-look="portal"] .ka-ps--strip .ka-ps__track { container-type: inline-size; scroll-snap-type: x mandatory; }
+html[data-ka-look="portal"] .ka-ps--strip .promac { flex: 0 0 calc(100cqi / 4); box-sizing: border-box; align-content: center; scroll-snap-align: start; }
+@container (max-width: 899px) { html[data-ka-look="portal"] .ka-ps--strip .promac { flex-basis: calc(100cqi / 3); } }
+@container (min-width: 1150px) { html[data-ka-look="portal"] .ka-ps--strip .promac { flex-basis: calc(100cqi / 5); } }
+@container (min-width: 1450px) { html[data-ka-look="portal"] .ka-ps--strip .promac { flex-basis: calc(100cqi / 6); } }
+@media (max-width: 781px) {
+	/* Phones: day tabs as one full-width bar, one match per slide between the arrows, "all matches" as a full-width button under the strip. */
+	html[data-ka-look="portal"] .ka-ps--strip { display: flex; flex-direction: column; }
+	html[data-ka-look="portal"] .ka-ps--strip .ka-ps__top { display: contents; }
+	html[data-ka-look="portal"] .ka-ps__top .ka-ps__days { order: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; width: 100%; margin: 0 0 10px; padding: 4px; border-radius: 8px; background: var(--ka-pt-bar); }
+	html[data-ka-look="portal"] .ka-ps__day { display: flex; align-items: center; justify-content: center; gap: 5px; padding: 8px 0; border-radius: 6px; font-size: 14px; }
+	html[data-ka-look="portal"] .ka-ps__day.is-active { box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+	html[data-ka-look="portal"] .ka-ps__day:not(.ka-ps__day--live)::before { content: none; }
+	html[data-ka-look="portal"] .ka-ps--strip .ka-strip__cards { order: 1; }
+	html[data-ka-look="portal"] .ka-ps--strip .ka-strip__cards > .ka-arrow { display: flex; width: 30px; font-size: 26px; }
+	html[data-ka-look="portal"] .ka-ps--strip .ka-ps__track { container-type: inline-size; scroll-snap-type: x mandatory; }
+	html[data-ka-look="portal"] .ka-ps--strip .ka-ps__track proscores_container { min-height: 0; }
+	html[data-ka-look="portal"] .ka-ps--strip .promac { flex: 0 0 100cqi; box-sizing: border-box; align-content: center; border-inline-start: 0; scroll-snap-align: center; padding: 12px 14px !important; }
+	html[data-ka-look="portal"] .ka-ps--strip .promac[klass*="saat"] pro_score { display: none !important; }
+	html[data-ka-look="portal"] .ka-ps--strip .promac[klass*="saat"] pro_saat { align-self: center; grid-row: 2 / 4; }
+	html[data-ka-look="portal"] .ka-ps--strip :is(pro_home, pro_away) { font-size: 14px; }
+	html[data-ka-look="portal"] .ka-ps--strip .ka-ps-crest { width: 40px; height: 40px; }
+	html[data-ka-look="portal"] .ka-ps__all { order: 2; justify-content: center; width: 100%; margin-top: 10px; padding: 10px 14px; font-size: 14px; }
+	html[data-ka-look="portal"] .ka-ps--strip .ka-ps__credit { order: 3; }
+}
+
+/* ===== Phone menu (Customizer → Phone menu) ===== */
+.ka-mmenu .wp-block-navigation__responsive-container-open { align-items: center; gap: 6px; }
+.ka-mmenu__label { display: none; font-size: 15px; font-weight: 700; line-height: 1; }
+html:is([data-ka-mmbtn="both"], [data-ka-mmbtn="text"]) .ka-mmenu__label { display: inline; }
+html[data-ka-mmbtn="text"] .ka-mmenu .wp-block-navigation__responsive-container-open svg { display: none; }
+/* Side panel */
+html:is([data-ka-mmopen="right"], [data-ka-mmopen="left"]) .ka-site-header .ka-mmenu .wp-block-navigation__responsive-container.is-menu-open { box-sizing: border-box; width: min(86vw, 360px); box-shadow: 0 0 40px rgba(0, 0, 0, .25); animation: ka-mm-in-r .25s ease-out both; }
+html[data-ka-mmopen="right"] .ka-site-header .ka-mmenu .wp-block-navigation__responsive-container.is-menu-open { left: auto !important; right: 0 !important; }
+html[data-ka-mmopen="left"] .ka-site-header .ka-mmenu .wp-block-navigation__responsive-container.is-menu-open { right: auto !important; left: 0 !important; animation-name: ka-mm-in-l; }
+@keyframes ka-mm-in-r { from { transform: translateX(100%); } }
+@keyframes ka-mm-in-l { from { transform: translateX(-100%); } }
+html:is([data-ka-mmopen="right"], [data-ka-mmopen="left"]) .ka-mmenu:has(.is-menu-open)::before { content: ""; position: fixed; inset: 0; z-index: 99999; background: rgb(0 0 0 / var(--ka-mm-dim, 40%)); }
+/* Alignment */
+.ka-site-header .ka-mmenu .wp-block-navigation__responsive-container.is-menu-open :is(.wp-block-navigation__responsive-container-content, .wp-block-navigation__container, .wp-block-navigation-item, .wp-block-navigation__submenu-container) { align-items: flex-start !important; text-align: start; }
+html[data-ka-mmalign="center"] .ka-site-header .ka-mmenu .wp-block-navigation__responsive-container.is-menu-open :is(.wp-block-navigation__responsive-container-content, .wp-block-navigation__container, .wp-block-navigation-item, .wp-block-navigation__submenu-container) { align-items: center !important; text-align: center; }
+html[data-ka-mmalign="end"] .ka-site-header .ka-mmenu .wp-block-navigation__responsive-container.is-menu-open :is(.wp-block-navigation__responsive-container-content, .wp-block-navigation__container, .wp-block-navigation-item, .wp-block-navigation__submenu-container) { align-items: flex-end !important; text-align: end; }
+html[data-ka-mmalign="center"] .ka-site-header .ka-mmenu .wp-block-navigation__responsive-container.is-menu-open .ka-mmenu__top { align-items: center; }
+html[data-ka-mmalign="end"] .ka-site-header .ka-mmenu .wp-block-navigation__responsive-container.is-menu-open .ka-mmenu__top { align-items: flex-end; }
+/* The phone bottom bar stays under the open menu */
+html.has-modal-open .ka-phonebar { display: none !important; }
+/* Logo and search at the top */
+.ka-mmenu__top { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; width: 100%; margin-bottom: 8px; padding-bottom: 14px; border-bottom: 1px solid var(--wp--preset--color--line); }
+.ka-mmenu__logo img { display: block; width: auto; height: auto; max-width: 160px; max-height: 44px; }
+.ka-mmenu__search { display: flex; width: 100%; border: 1px solid var(--wp--preset--color--line); border-radius: 8px; overflow: hidden; background: #fff; }
+.ka-mmenu__search input { flex: 1; min-width: 0; padding: 10px 12px; border: 0; font: inherit; font-size: 15px; font-weight: 400; background: transparent; color: #111; }
+.ka-mmenu__search button { display: flex; align-items: center; padding: 0 12px; border: 0; background: var(--ka-brand, #0c78c2); color: #fff; cursor: pointer; }
+/* Folded sub-menus */
+html[data-ka-mmsub="fold"] .ka-site-header .ka-mmenu .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item.has-child { flex-direction: row !important; flex-wrap: wrap; align-items: center !important; }
+html[data-ka-mmsub="fold"] .ka-site-header .ka-mmenu .wp-block-navigation__responsive-container.is-menu-open .has-child > .wp-block-navigation-item__content { flex: 1 1 auto; }
+html[data-ka-mmsub="fold"] .ka-site-header .ka-mmenu .wp-block-navigation__responsive-container.is-menu-open .has-child > .wp-block-navigation__submenu-icon { display: inline-flex !important; align-items: center; justify-content: center; width: 36px; height: 36px; margin: 0; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+html[data-ka-mmsub="fold"] .ka-site-header .ka-mmenu .wp-block-navigation__responsive-container.is-menu-open .has-child > .wp-block-navigation__submenu-icon svg { display: block; width: 14px; height: 14px; margin: 0; transform: none !important; transition: transform .2s; }
+html[data-ka-mmsub="fold"] .ka-site-header .ka-mmenu .wp-block-navigation__responsive-container.is-menu-open .has-child.ka-mm-open > .wp-block-navigation__submenu-icon svg { transform: rotate(180deg) !important; }
+html[data-ka-mmsub="fold"] .ka-site-header .ka-mmenu .wp-block-navigation__responsive-container.is-menu-open .has-child > .wp-block-navigation__submenu-container { flex-basis: 100%; }
+html[data-ka-mmsub="fold"] .ka-site-header .ka-mmenu .wp-block-navigation__responsive-container.is-menu-open .has-child:not(.ka-mm-open) > .wp-block-navigation__submenu-container { display: none !important; }
+/* Weight and font */
+html[data-ka-mmfw="400"] .ka-site-header .ka-mmenu .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content { font-weight: 400 !important; }
+html[data-ka-mmfw="500"] .ka-site-header .ka-mmenu .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content { font-weight: 500 !important; }
+html[data-ka-mmfw="600"] .ka-site-header .ka-mmenu .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content { font-weight: 600 !important; }
+html[data-ka-mmfw="800"] .ka-site-header .ka-mmenu .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content { font-weight: 800 !important; }
+html[data-ka-mmfont="plex"] .ka-mmenu :is(.wp-block-navigation__responsive-container, .ka-mmenu__label) { font-family: "IBM Plex Sans Arabic", Tahoma, sans-serif; }
+html[data-ka-mmfont="cairo"] .ka-mmenu :is(.wp-block-navigation__responsive-container, .ka-mmenu__label) { font-family: "Cairo", Tahoma, sans-serif; }
+html[data-ka-mmfont="tajawal"] .ka-mmenu :is(.wp-block-navigation__responsive-container, .ka-mmenu__label) { font-family: "Tajawal", Tahoma, sans-serif; }
+html[data-ka-mmfont="almarai"] .ka-mmenu :is(.wp-block-navigation__responsive-container, .ka-mmenu__label) { font-family: "Almarai", Tahoma, sans-serif; }
+html[data-ka-mmfont="kufi"] .ka-mmenu :is(.wp-block-navigation__responsive-container, .ka-mmenu__label) { font-family: "Noto Kufi Arabic", Tahoma, sans-serif; }
+html[data-ka-mmfont="readex"] .ka-mmenu :is(.wp-block-navigation__responsive-container, .ka-mmenu__label) { font-family: "Readex Pro", Tahoma, sans-serif; }
+html[data-ka-mmfont="messiri"] .ka-mmenu :is(.wp-block-navigation__responsive-container, .ka-mmenu__label) { font-family: "El Messiri", Tahoma, sans-serif; }
+html[data-ka-mmfont="rubik"] .ka-mmenu :is(.wp-block-navigation__responsive-container, .ka-mmenu__label) { font-family: "Rubik", Tahoma, sans-serif; }
+
+
+/* ==== Premium look (Card and title style "premium", ready design "Premium") ====
+ * Home page: competition logos in a row on top; the main story (one, big) with the latest-news list
+ * beside it (designs.php gives these queries 1 and 5 posts); a purple title bar over each section with
+ * six stories; on computers the most-read box and its ad run down a sidebar beside every section.
+ * The "Leagues" ad has no place in this layout and is hidden on the home page.
+ */
+html[data-ka-look="premium"] {
+	--ka-pm-r: 8px;
+	--ka-pm-bar: linear-gradient(270deg, var(--ka-brand), color-mix(in srgb, var(--ka-brand) 55%, #0b0420));
+	--ka-pm-bar2: linear-gradient(270deg, color-mix(in srgb, var(--ka-text) 80%, var(--ka-brand)), var(--ka-text));
+	--ka-pm-shadow: 0 1px 3px color-mix(in srgb, var(--ka-text) 10%, transparent);
+}
+/* Cards: white, small corners, photo flush with the edges, category in brand colour, no box around the label. */
+html[data-ka-look="premium"] :is(.ka-post-card, .ka-row-card) { padding: 0; overflow: hidden; border: 0; border-radius: var(--ka-pm-r); background: var(--ka-surface); box-shadow: var(--ka-pm-shadow); }
+html[data-ka-look="premium"] .ka-post-card .ka-post-card__body { padding: 9px 12px 12px; }
+/* News page cards (.ka-row-card: photo + text column, no inner body box): room around the text. Beside the photo the gap already separates them. */
+html[data-ka-look="premium"] .ka-row-card > .wp-block-group:last-child { min-width: 0; padding: 12px 14px 12px; padding-inline-start: 0; }
+@media (min-width: 782px) {
+	html[data-ka-look="premium"][data-ka-archive="grid"] main > .wp-block-columns.alignwide .ka-row-card > .wp-block-group:last-child { padding: 0 18px 18px; }
+}
+/* Phones: the photo fills the card's height beside the text (it sat at the top with an empty strip under it). */
+@media (max-width: 781px) {
+	html[data-ka-look="premium"] .ka-row-card > .wp-block-post-featured-image { align-self: stretch; position: relative; min-height: 96px; }
+	html[data-ka-look="premium"] .ka-row-card > .wp-block-post-featured-image > a { position: absolute; inset: 0; }
+	html[data-ka-look="premium"] .ka-row-card > .wp-block-post-featured-image img { position: absolute; inset: 0; width: 100%; height: 100% !important; aspect-ratio: auto !important; object-fit: cover; }
+}
+html[data-ka-look="premium"] :is(.ka-post-card, .ka-row-card) .wp-block-post-featured-image { margin: 0; }
+html[data-ka-look="premium"] :is(.ka-post-card, .ka-row-card) .wp-block-post-featured-image :is(img, a) { border-radius: 0; }
+html[data-ka-look="premium"] .ka-post-card .wp-block-post-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-size: 14.5px !important; font-weight: 700; line-height: 1.65; }
+html[data-ka-look="premium"] :is(.ka-post-card, .ka-row-card) .wp-block-post-title a { color: var(--ka-text); }
+html[data-ka-look="premium"] :is(.ka-post-card, .ka-row-card) .wp-block-post-title a:hover { color: var(--ka-brand); }
+html[data-ka-look="premium"][data-ka-catstyle="auto"] :is(.ka-post-card, .ka-row-card) .wp-block-post-terms { margin: 0 0 2px; font-size: 12px; line-height: 1.5; }
+html[data-ka-look="premium"][data-ka-catstyle="auto"] :is(.ka-post-card, .ka-row-card) .wp-block-post-terms a { padding: 0; border-radius: 0; background: none; color: var(--ka-brand); font-weight: 700; text-decoration: none; }
+html[data-ka-look="premium"] .ka-post-card .wp-block-post-date { font-size: 12px; color: var(--ka-meta); }
+/* Title bars: purple, then dark, in turn; white "more" link with an arrow. */
+html[data-ka-look="premium"][data-ka-sect="auto"] .ka-section-head { align-items: center; min-height: 46px; margin-bottom: 14px !important; padding: 0 16px; border: 0; border-radius: var(--ka-pm-r); background: var(--ka-pm-bar); box-shadow: none; }
+html[data-ka-look="premium"][data-ka-sect="auto"] .entry-content > .wp-block-group:nth-child(even of .wp-block-group.alignwide) .ka-section-head { background: var(--ka-pm-bar2); }
+html[data-ka-look="premium"][data-ka-sect="auto"] :is(.ka-section-head h2, .ka-section-head h3) { margin: 0; padding: 0; border: 0; background: none; color: #fff; font-size: 17px; line-height: 1.5; }
+html[data-ka-look="premium"][data-ka-sect="auto"] :is(.ka-section-head h2, .ka-section-head h3) a { color: inherit; }
+html[data-ka-look="premium"][data-ka-sect="auto"] :is(.ka-section-head h2, .ka-section-head h3)::after { content: none; }
+html[data-ka-look="premium"][data-ka-more="auto"] .ka-section-head .ka-more-link { margin: 0; }
+html[data-ka-look="premium"][data-ka-more="auto"] .ka-section-head .ka-more-link a { display: inline-flex; align-items: center; gap: 6px; color: #fff !important; font-size: 13px; font-weight: 600; text-decoration: none; opacity: .9; }
+html[data-ka-look="premium"][data-ka-more="auto"] .ka-section-head .ka-more-link a:hover { opacity: 1; }
+html[data-ka-look="premium"][data-ka-more="auto"] .ka-section-head .ka-more-link a::after { content: "←"; }
+/* Boxes with a title (most read, leagues, tables): white, title in a purple bar across the top. */
+html[data-ka-look="premium"] :is(.ka-trending, .ka-card-pad) { border: 0; border-radius: var(--ka-pm-r); box-shadow: var(--ka-pm-shadow); }
+html[data-ka-look="premium"] .ka-trending { padding: 0 0 6px; overflow: hidden; }
+html[data-ka-look="premium"] .ka-card-pad:has(> .ka-block--trending:only-child) { padding: 0; background: none; box-shadow: none; }
+html[data-ka-look="premium"] .ka-trending > .ka-section-title { margin: 0 0 4px; padding: 11px 16px; background: var(--ka-pm-bar); color: #fff; font-size: 16px; line-height: 1.5; }
+html[data-ka-look="premium"] .ka-trending > .ka-section-title::before, html[data-ka-look="premium"] .ka-trending > .ka-section-title::after { content: none; }
+html[data-ka-look="premium"] .ka-trending ol { padding: 0 14px; }
+html[data-ka-look="premium"] .ka-trending li + li { border-top-color: color-mix(in srgb, var(--ka-line) 70%, transparent); }
+html[data-ka-look="premium"] .ka-trending a { align-items: center; }
+html[data-ka-look="premium"][data-ka-tnum="auto"] .ka-trending__num { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 6px; background: color-mix(in srgb, var(--ka-brand) 12%, var(--ka-surface)); color: var(--ka-brand); font-size: 14px; }
+html[data-ka-look="premium"] .ka-trending__img { width: 76px; height: 52px; border-radius: 6px; }
+html[data-ka-look="premium"] .ka-trending__body strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 13.5px; line-height: 1.6; }
+
+/* Match strip: league names on a light brand tint instead of the widget's beige. */
+html[data-ka-look="premium"] .ka-ps--strip { --pro_l_bg: color-mix(in srgb, var(--ka-brand) 8%, var(--ka-surface)); }
+html[data-ka-look="premium"] .ka-ps--strip .prolig { color: var(--ka-brand); font-weight: 700; }
+/* Home: competition logos in one row. */
+/* Home: the top competitions box beside the main story (owner 2026-12-03: it replaces the latest-news list). */
+html[data-ka-look="premium"] body.home .ka-home-hero > .wp-block-column:nth-child(2) { display: none !important; }
+html[data-ka-look="premium"] body.home .ka-home-hero > .wp-block-column:nth-child(3) { display: flex; flex-direction: column; overflow: hidden; padding: 0; border-radius: var(--ka-pm-r); background: var(--ka-surface); box-shadow: var(--ka-pm-shadow); }
+html[data-ka-look="premium"] body.home .ka-home-hero .ka-complist { flex: 1; display: flex; flex-direction: column; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+html[data-ka-look="premium"] body.home .ka-home-hero .ka-complist > .ka-section-title { display: block; margin: 0; padding: 11px 16px; background: var(--ka-pm-bar); color: #fff; font-size: 16px !important; font-weight: 700; line-height: 1.5; }
+html[data-ka-look="premium"] body.home .ka-home-hero .ka-complist > .ka-section-title::before, html[data-ka-look="premium"] body.home .ka-home-hero .ka-complist > .ka-section-title::after { display: none; }
+html[data-ka-look="premium"] body.home .ka-home-hero .ka-complist ul { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; gap: 0; padding: 4px 14px; }
+html[data-ka-look="premium"] body.home .ka-home-hero .ka-complist li + li { border-top: 1px solid color-mix(in srgb, var(--ka-line) 70%, transparent); }
+html[data-ka-look="premium"] body.home .ka-home-hero .ka-complist a { gap: 12px; padding: 10px 6px; border-radius: 6px; background: none; font-size: 14.5px; font-weight: 700; }
+html[data-ka-look="premium"] body.home .ka-home-hero .ka-complist a:hover { background: var(--ka-brand-tint); }
+html[data-ka-look="premium"] body.home .ka-home-hero .ka-complist a > :not(.ka-comp-icon) { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+html[data-ka-look="premium"] body.home .ka-home-hero .ka-complist a small { display: none; }
+html[data-ka-look="premium"] body.home .ka-home-hero .ka-complist .ka-comp-icon { flex: 0 0 30px; width: 30px; height: 30px; font-size: 22px; }
+html[data-ka-look="premium"] body.home .ka-home-hero .ka-complist .ka-comp-icon img { width: 100%; height: 100%; object-fit: contain; }
+html[data-ka-look="premium"] body.home .ka-home-hero .ka-ad--leagues { display: none; }
+/* Home: the main story, one big photo with the headline on it. */
+html[data-ka-look="premium"] .ka-hero-card .wp-block-post-terms a { display: inline-block; padding: 2px 10px; border-radius: 4px; background: var(--ka-brand); color: #fff !important; font-size: 12px; font-weight: 700; text-decoration: none; }
+html[data-ka-look="premium"] body.home .ka-home-hero > .wp-block-column:first-child .ka-hero-card { overflow: hidden; border-radius: var(--ka-pm-r); }
+html[data-ka-look="premium"] body.home .ka-home-hero > .wp-block-column:first-child .ka-hero-card__body .wp-block-post-title { font-size: clamp(20px, 2vw, 28px) !important; line-height: 1.5; }
+
+@media (min-width: 782px) {
+	/* Hero: main story (two thirds) and the top competitions box (one third). */
+	html[data-ka-look="premium"] body.home .ka-home-hero { display: grid !important; grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr); gap: 16px; align-items: stretch; }
+	html[data-ka-look="premium"] body.home .ka-home-hero > .wp-block-column { width: auto !important; min-width: 0; margin: 0 !important; }
+	html[data-ka-look="premium"] body.home .ka-home-hero > .wp-block-column:first-child { grid-column: 1; grid-row: 1; }
+	html[data-ka-look="premium"] body.home .ka-home-hero > .wp-block-column:nth-child(3) { grid-column: 2; grid-row: 1; }
+	html[data-ka-look="premium"] body.home .ka-home-hero > .wp-block-column:first-child :is(.wp-block-query, .wp-block-post-template, li, .ka-hero-card) { height: 100%; margin: 0; }
+	html[data-ka-look="premium"] body.home .ka-home-hero > .wp-block-column:first-child .ka-hero-card { position: relative; min-height: 400px; }
+	html[data-ka-look="premium"] body.home .ka-home-hero > .wp-block-column:first-child .ka-hero-card .wp-block-post-featured-image { position: absolute; inset: 0; height: 100%; margin: 0; }
+	html[data-ka-look="premium"] body.home .ka-home-hero > .wp-block-column:first-child .ka-hero-card .wp-block-post-featured-image :is(a, img) { height: 100% !important; min-height: 0 !important; aspect-ratio: auto !important; object-fit: cover; }
+	/* Section stories: three per row. */
+	html[data-ka-look="premium"] body.home .entry-content .wp-block-post-template.is-layout-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 16px !important; }
+}
+
+@media (min-width: 1100px) {
+	/* The page as two columns: news on the right, the sidebar (most read + ad) beside every section. */
+	html[data-ka-look="premium"] body.home .entry-content { display: grid; grid-template-columns: [full-start] minmax(0, 1fr) [main-start] minmax(0, calc(min(var(--wp--style--global--wide-size, 1312px), 100%) - 344px)) [main-end side-start] 344px [side-end] minmax(0, 1fr) [full-end]; align-items: start; }
+	html[data-ka-look="premium"] body.home .entry-content > * { grid-column: main-start / side-end; width: auto; max-width: none !important; margin-inline: 0 !important; }
+	html[data-ka-look="premium"] body.home .entry-content > .wp-block-group.alignwide:has(> .wp-block-columns > .wp-block-column .ka-block--trending),
+	html[data-ka-look="premium"] body.home .entry-content > .wp-block-group.alignwide > .wp-block-columns:has(.ka-block--trending) { display: contents !important; }
+	html[data-ka-look="premium"] body.home .entry-content > .wp-block-group.alignwide ~ * { grid-column: main-start / main-end; }
+	html[data-ka-look="premium"] body.home .entry-content > .wp-block-group.alignwide > .wp-block-columns:has(.ka-block--trending) > .wp-block-column:first-child { grid-column: main-start / main-end; width: auto !important; margin: var(--wp--preset--spacing--60, 32px) 0 0 !important; }
+	html[data-ka-look="premium"] body.home .entry-content > .wp-block-group.alignwide > .wp-block-columns:has(.ka-block--trending) > .wp-block-column:last-child { grid-column: side-start / side-end; grid-row: span 40; align-self: start; position: sticky; top: calc(var(--wp-admin--admin-bar--height, 0px) + 90px); width: auto !important; margin: var(--wp--preset--spacing--60, 32px) 0 0 !important; padding-inline-start: 24px; }
+	html[data-ka-look="premium"] body.home .entry-content > .wp-block-group.alignwide > .wp-block-columns:has(.ka-block--trending) > .wp-block-column:last-child > * { margin: 0 0 20px !important; }
+}
+
+/* ---------- Site Identity (Core 3.3.52): dark mode logo, site name as text, About & contact item ---------- */
+.ka-site-header .ka-logo-dark { display: none !important; }
+html.ka-dark .ka-site-header .ka-logo-dark { display: block !important; }
+html.ka-dark .ka-site-header .wp-block-site-logo:has(+ .ka-logo-dark) { display: none !important; }
+html .ka-site-header .ka-logo-dark.wp-block-site-logo img { filter: none !important; }
+.ka-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.ka-brand .wp-block-site-logo { flex: 0 0 auto; }
+.ka-brandtext { display: flex; flex-direction: column; justify-content: center; min-width: 0; max-width: 100%; color: inherit; text-decoration: none; line-height: 1.2; }
+.ka-brandtext:hover { color: inherit; text-decoration: none; }
+.ka-brandtext__name { font-size: 24px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ka-brandtext__tag { font-size: 13px; margin-top: 2px; opacity: .72; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html[data-ka-brandfont="plex"] .ka-brandtext { font-family: "IBM Plex Sans Arabic", Tahoma, sans-serif; }
+html[data-ka-brandfont="cairo"] .ka-brandtext { font-family: "Cairo", Tahoma, sans-serif; }
+html[data-ka-brandfont="tajawal"] .ka-brandtext { font-family: "Tajawal", Tahoma, sans-serif; }
+html[data-ka-brandfont="almarai"] .ka-brandtext { font-family: "Almarai", Tahoma, sans-serif; }
+html[data-ka-brandfont="kufi"] .ka-brandtext { font-family: "Noto Kufi Arabic", Tahoma, sans-serif; }
+html[data-ka-brandfont="readex"] .ka-brandtext { font-family: "Readex Pro", Tahoma, sans-serif; }
+html[data-ka-brandfont="messiri"] .ka-brandtext { font-family: "El Messiri", Tahoma, sans-serif; }
+html[data-ka-brandfont="rubik"] .ka-brandtext { font-family: "Rubik", Tahoma, sans-serif; }
+@media (max-width: 781px) { .ka-brandtext__name { font-size: 20px; } .ka-brandtext__tag { font-size: 12px; } .ka-brand--beside .ka-brandtext { max-width: 46vw; } }
+.ka-hb-about { max-width: 420px; font-size: 14px; line-height: 1.6; }
+.ka-hb-about p { margin: 0; }
+.ka-hb-about__mail { margin-top: 4px !important; }
+.ka-hb-about__mail a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Home top "Half" (Clean Light), Core 3.3.55 ----------
+   The main-story query has two posts since 3.3.x, so the old half layout overflowed. Now a mosaic on computers:
+   main story big on the right (two rows), the second big story across the top-left, the next two stories under it,
+   and the leagues row (tiles beside the ad) under everything. */
+@media (min-width: 782px) {
+	html[data-ka-hero="half"] .ka-home-hero { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: 272px 272px auto; grid-template-areas: "a a b b" "a a c d" "l l l l"; gap: 16px; }
+	html[data-ka-hero="half"] .ka-home-hero > .wp-block-column:nth-child(-n+2),
+	html[data-ka-hero="half"] .ka-home-hero > .wp-block-column:nth-child(-n+2) > .wp-block-query,
+	html[data-ka-hero="half"] .ka-home-hero > .wp-block-column:nth-child(-n+2) .wp-block-post-template { display: contents; }
+	html[data-ka-hero="half"] .ka-home-hero > .wp-block-column:nth-child(-n+2) .wp-block-post-template > li { margin: 0 !important; min-height: 0; height: 100%; }
+	html[data-ka-hero="half"] .ka-home-hero > .wp-block-column:nth-child(1) .wp-block-post-template > li:nth-child(1) { grid-area: a; }
+	html[data-ka-hero="half"] .ka-home-hero > .wp-block-column:nth-child(1) .wp-block-post-template > li:nth-child(2) { grid-area: b; }
+	html[data-ka-hero="half"] .ka-home-hero > .wp-block-column:nth-child(2) .wp-block-post-template > li:nth-child(1) { grid-area: c; }
+	html[data-ka-hero="half"] .ka-home-hero > .wp-block-column:nth-child(2) .wp-block-post-template > li:nth-child(2) { grid-area: d; }
+	html[data-ka-hero="half"] .ka-home-hero > .wp-block-column:nth-child(-n+2) .wp-block-post-template > li:nth-child(n+3) { display: none; }
+	/* Big stories: photo fills the box. */
+	html[data-ka-hero="half"] .ka-home-hero > .wp-block-column:nth-child(1) .ka-hero-card { min-height: 0 !important; height: 100%; }
+	html[data-ka-hero="half"] .ka-home-hero > .wp-block-column:nth-child(1) .ka-hero-card .wp-block-post-featured-image { position: absolute; inset: 0; height: 100%; }
+	html[data-ka-hero="half"] .ka-home-hero > .wp-block-column:nth-child(1) .ka-hero-card img { min-height: 0 !important; width: 100%; height: 100% !important; }
+	html[data-ka-hero="half"] .ka-home-hero > .wp-block-column:nth-child(1) li:nth-child(1) .ka-hero-card__body { padding: 64px 28px 24px; }
+	html[data-ka-hero="half"] .ka-home-hero > .wp-block-column:nth-child(1) li:nth-child(1) .ka-hero-card__body .wp-block-post-title { font-size: clamp(24px, 2.2vw, 32px) !important; line-height: 1.45; }
+	html[data-ka-hero="half"] .ka-home-hero > .wp-block-column:nth-child(1) li:nth-child(2) .ka-hero-card__body { padding: 48px 20px 16px; }
+	html[data-ka-hero="half"] .ka-home-hero > .wp-block-column:nth-child(1) li:nth-child(2) .ka-hero-card__body .wp-block-post-title { font-size: clamp(18px, 1.5vw, 22px) !important; line-height: 1.5; }
+	/* Leagues row: tiles beside the ad (Half, Wide and Split). */
+	html:is([data-ka-hero="half"], [data-ka-hero="wide"], [data-ka-hero="split"])[data-ka-leagues="tiles"] .ka-home-hero .ka-complist ul { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+	html:is([data-ka-hero="half"], [data-ka-hero="wide"], [data-ka-hero="split"]) .ka-home-hero > .wp-block-column:nth-child(3) { grid-area: l; display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 24px; align-items: center; }
+	html:is([data-ka-hero="half"], [data-ka-hero="wide"], [data-ka-hero="split"]) .ka-home-hero > .wp-block-column:nth-child(3):has(> .ka-block--ad-slot .ka-ad__box) { grid-template-columns: minmax(0, 1fr) 300px; }
+	html:is([data-ka-hero="half"], [data-ka-hero="wide"], [data-ka-hero="split"]) .ka-home-hero > .wp-block-column:nth-child(3) > * { margin: 0 !important; }
+	html:is([data-ka-hero="half"], [data-ka-hero="wide"], [data-ka-hero="split"]) .ka-home-hero > .wp-block-column:nth-child(3) .ka-ad--leagues { margin: 0; }
+}
+
+/* Half: the next two stories as photo cards with the headline on the photo, on every screen (phones: two side by side, 200px). */
+/* The next two stories: same photo-with-headline look, smaller. */
+html:is([data-ka-hero="half"], [data-ka-hero="wide"]) .ka-home-hero > .wp-block-column:nth-child(2) .ka-post-card { position: relative; height: 100%; overflow: hidden; padding: 0 !important; background: #000; border: 0; border-radius: var(--ka-radius); }
+html:is([data-ka-hero="half"], [data-ka-hero="wide"]) .ka-home-hero > .wp-block-column:nth-child(2) .ka-post-card:hover { transform: none; }
+html:is([data-ka-hero="half"], [data-ka-hero="wide"]) .ka-home-hero > .wp-block-column:nth-child(2) .ka-post-card .wp-block-post-featured-image { position: absolute; inset: 0; margin: 0 !important; height: 100%; }
+html:is([data-ka-hero="half"], [data-ka-hero="wide"]) .ka-home-hero > .wp-block-column:nth-child(2) .ka-post-card .wp-block-post-featured-image :is(a, img) { display: block; width: 100%; height: 100% !important; aspect-ratio: auto !important; object-fit: cover; border-radius: 0 !important; }
+html:is([data-ka-hero="half"], [data-ka-hero="wide"]) .ka-home-hero > .wp-block-column:nth-child(2) .ka-post-card .ka-post-card__body { position: absolute; inset: auto 0 0 0; padding: 44px 16px 14px !important; background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.85) 70%); pointer-events: none; }
+html:is([data-ka-hero="half"], [data-ka-hero="wide"]) .ka-home-hero > .wp-block-column:nth-child(2) .ka-post-card .ka-post-card__body a { pointer-events: auto; color: #fff !important; }
+html:is([data-ka-hero="half"], [data-ka-hero="wide"]) .ka-home-hero > .wp-block-column:nth-child(2) .ka-post-card .ka-post-card__body .wp-block-post-terms a { color: #fff !important; opacity: .85; }
+html:is([data-ka-hero="half"], [data-ka-hero="wide"]) .ka-home-hero > .wp-block-column:nth-child(2) .ka-post-card .wp-block-post-title { font-size: 16px !important; line-height: 1.5; margin: 4px 0; display: -webkit-box !important; -webkit-line-clamp: 2; max-height: calc(1.5em * 2); -webkit-box-orient: vertical; overflow: hidden; }
+html:is([data-ka-hero="half"], [data-ka-hero="wide"]) .ka-home-hero > .wp-block-column:nth-child(2) .ka-post-card :is(.wp-block-post-date, .wp-block-post-excerpt, .ka-read-time, .ka-pd-time) { display: none; }
+html[data-ka-hero="half"] .ka-home-hero > .wp-block-column:nth-child(1) .ka-hero-card__body .wp-block-post-terms a { display: inline-block; padding: 2px 10px; border-radius: 999px; background: var(--ka-brand); color: #fff !important; font-size: 12px; line-height: 1.6; }
+@media (max-width: 781px) {
+	html:is([data-ka-hero="half"], [data-ka-hero="wide"]) .ka-home-hero > .wp-block-column:nth-child(2) .wp-block-post-template > li { height: 200px; }
+	html:is([data-ka-hero="half"], [data-ka-hero="wide"]) .ka-home-hero > .wp-block-column:nth-child(2) .ka-post-card .ka-post-card__body { padding: 36px 12px 10px !important; }
+	html:is([data-ka-hero="half"], [data-ka-hero="wide"]) .ka-home-hero > .wp-block-column:nth-child(2) .ka-post-card .wp-block-post-title { font-size: 14px !important; -webkit-line-clamp: 3; max-height: calc(1.5em * 3); }
+	html:is([data-ka-hero="half"], [data-ka-hero="wide"]) .ka-home-hero > .wp-block-column:nth-child(2) .ka-post-card .wp-block-post-terms { font-size: 11px; }
+	html[data-ka-leagues="tiles"] .ka-home-hero .ka-complist ul { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 0; margin: 0; }
+	html[data-ka-leagues="tiles"] .ka-home-hero .ka-complist a { padding: 10px 12px; font-size: 14px; }
+}
+/* Tiles: league names stay on one line. */
+html[data-ka-leagues="tiles"] .ka-home-hero .ka-complist a { min-width: 0; }
+html[data-ka-leagues="tiles"] .ka-home-hero .ka-complist a > span:last-child { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- Home top "Wide" (Stadium Night) and "Split" (Sports Daily), Core 3.3.59 ----------
+   Same cause as Half: two big stories now. Computers: the main story across the full width, then a row of three
+   (second big story + the next two stories), then the leagues row. */
+@media (min-width: 782px) {
+	html:is([data-ka-hero="wide"], [data-ka-hero="split"]) .ka-home-hero { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto auto; grid-template-areas: "a a a" "b c d" "l l l"; gap: 16px; }
+	html:is([data-ka-hero="wide"], [data-ka-hero="split"]) .ka-home-hero > .wp-block-column:nth-child(-n+2),
+	html:is([data-ka-hero="wide"], [data-ka-hero="split"]) .ka-home-hero > .wp-block-column:nth-child(-n+2) > .wp-block-query,
+	html:is([data-ka-hero="wide"], [data-ka-hero="split"]) .ka-home-hero > .wp-block-column:nth-child(-n+2) .wp-block-post-template { display: contents; }
+	html:is([data-ka-hero="wide"], [data-ka-hero="split"]) .ka-home-hero > .wp-block-column:nth-child(-n+2) .wp-block-post-template > li { margin: 0 !important; min-height: 0; }
+	html:is([data-ka-hero="wide"], [data-ka-hero="split"]) .ka-home-hero > .wp-block-column:nth-child(1) .wp-block-post-template > li:nth-child(1) { grid-area: a; }
+	html:is([data-ka-hero="wide"], [data-ka-hero="split"]) .ka-home-hero > .wp-block-column:nth-child(1) .wp-block-post-template > li:nth-child(2) { grid-area: b; }
+	html:is([data-ka-hero="wide"], [data-ka-hero="split"]) .ka-home-hero > .wp-block-column:nth-child(2) .wp-block-post-template > li:nth-child(1) { grid-area: c; }
+	html:is([data-ka-hero="wide"], [data-ka-hero="split"]) .ka-home-hero > .wp-block-column:nth-child(2) .wp-block-post-template > li:nth-child(2) { grid-area: d; }
+	html:is([data-ka-hero="wide"], [data-ka-hero="split"]) .ka-home-hero > .wp-block-column:nth-child(-n+2) .wp-block-post-template > li:nth-child(n+3) { display: none; }
+	html:is([data-ka-hero="wide"], [data-ka-hero="split"]) .ka-home-hero > .wp-block-column:nth-child(3) { grid-area: l; }
+
+	/* Wide: main story 460px; the row of three are photo cards with the headline on the photo, 260px. */
+	html[data-ka-hero="wide"] .ka-home-hero { grid-template-rows: 460px 260px auto; }
+	html[data-ka-hero="wide"] .ka-home-hero > .wp-block-column:nth-child(-n+2) .wp-block-post-template > li { height: 100%; }
+	html[data-ka-hero="wide"] .ka-home-hero > .wp-block-column:nth-child(1) .ka-hero-card { height: 100%; min-height: 0 !important; }
+	html[data-ka-hero="wide"] .ka-home-hero > .wp-block-column:nth-child(1) .ka-hero-card .wp-block-post-featured-image { position: absolute; inset: 0; height: 100%; }
+	html[data-ka-hero="wide"] .ka-home-hero > .wp-block-column:nth-child(1) .ka-hero-card img { width: 100%; height: 100% !important; min-height: 0 !important; }
+	html[data-ka-hero="wide"] .ka-home-hero > .wp-block-column:nth-child(1) li:nth-child(1) .ka-hero-card__body { padding: 72px 32px 28px; }
+	html[data-ka-hero="wide"] .ka-home-hero > .wp-block-column:nth-child(1) li:nth-child(1) .ka-hero-card__body .wp-block-post-title { font-size: clamp(26px, 2.4vw, 36px) !important; line-height: 1.4; }
+	html[data-ka-hero="wide"] .ka-home-hero > .wp-block-column:nth-child(1) li:nth-child(2) .ka-hero-card__body { padding: 44px 16px 14px; }
+	html[data-ka-hero="wide"] .ka-home-hero > .wp-block-column:nth-child(1) li:nth-child(2) .ka-hero-card__body .wp-block-post-title { font-size: 16px !important; line-height: 1.5; display: -webkit-box !important; -webkit-line-clamp: 2; max-height: calc(1.5em * 2); -webkit-box-orient: vertical; overflow: hidden; }
+	html[data-ka-hero="wide"] .ka-home-hero > .wp-block-column:nth-child(1) li:nth-child(2) .ka-hero-card__body .wp-block-post-date { display: none; }
+
+	/* Split: the main story keeps photo beside the headline; the row of three are newspaper cards (photo on top, headline under it). */
+	html[data-ka-hero="split"] .ka-home-hero > .wp-block-column:nth-child(1) li:nth-child(1) .ka-hero-card { height: auto; }
+	html[data-ka-hero="split"] .ka-home-hero > .wp-block-column:nth-child(1) li:nth-child(1) .ka-hero-card .wp-block-post-featured-image { height: 420px; }
+	html[data-ka-hero="split"] .ka-home-hero > .wp-block-column:nth-child(1) li:nth-child(2) .ka-hero-card { display: flex; flex-direction: column; height: 100%; background: transparent; border-radius: 0; overflow: visible; }
+	html[data-ka-hero="split"] .ka-home-hero > .wp-block-column:nth-child(1) li:nth-child(2) .ka-hero-card .wp-block-post-featured-image { height: 220px; flex: 0 0 220px; }
+	html[data-ka-hero="split"] .ka-home-hero > .wp-block-column:nth-child(1) li:nth-child(2) .ka-hero-card img { height: 220px !important; min-height: 0 !important; border-radius: var(--ka-radius); }
+	html[data-ka-hero="split"] .ka-home-hero > .wp-block-column:nth-child(1) li:nth-child(2) .ka-hero-card__body { position: static; padding: 12px 0 0; background: none; color: var(--ka-text); }
+	html[data-ka-hero="split"] .ka-home-hero > .wp-block-column:nth-child(1) li:nth-child(2) .ka-hero-card__body a { color: var(--ka-text) !important; }
+	html[data-ka-hero="split"] .ka-home-hero > .wp-block-column:nth-child(1) li:nth-child(2) .ka-hero-card__body .wp-block-post-terms a { color: var(--ka-brand) !important; }
+	html[data-ka-hero="split"] .ka-home-hero > .wp-block-column:nth-child(1) li:nth-child(2) .ka-hero-card__body .wp-block-post-title { font-size: 19px !important; line-height: 1.5; }
+	html[data-ka-hero="split"] .ka-home-hero > .wp-block-column:nth-child(1) li:nth-child(2) .ka-hero-card__body .wp-block-post-date { color: var(--ka-meta); }
+	html[data-ka-hero="split"] .ka-home-hero > .wp-block-column:nth-child(2) .ka-post-card .wp-block-post-featured-image { margin: 0 !important; }
+	html[data-ka-hero="split"] .ka-home-hero > .wp-block-column:nth-child(2) .ka-post-card .wp-block-post-featured-image img { height: 220px !important; aspect-ratio: auto !important; object-fit: cover; }
+	html[data-ka-hero="split"] .ka-home-hero > .wp-block-column:nth-child(2) .ka-post-card .wp-block-post-title { font-size: 19px !important; line-height: 1.5; }
+}
+/* Split on phones: the two stories under the main one stay side by side, with a smaller headline (max 3 lines). */
+@media (max-width: 781px) {
+	html[data-ka-hero="split"] .ka-home-hero > .wp-block-column:nth-child(2) .ka-post-card .wp-block-post-featured-image { margin: 0 !important; }
+	html[data-ka-hero="split"] .ka-home-hero > .wp-block-column:nth-child(2) .ka-post-card .wp-block-post-featured-image img { height: 110px !important; aspect-ratio: auto !important; object-fit: cover; }
+	html[data-ka-hero="split"] .ka-home-hero > .wp-block-column:nth-child(2) .ka-post-card .wp-block-post-title { font-size: 15px !important; line-height: 1.5; display: -webkit-box !important; -webkit-line-clamp: 3; max-height: calc(1.5em * 3); -webkit-box-orient: vertical; overflow: hidden; }
+	html[data-ka-hero="split"] .ka-home-hero > .wp-block-column:nth-child(2) .ka-post-card .wp-block-post-terms { font-size: 11px; display: -webkit-box !important; -webkit-line-clamp: 1; max-height: calc(1.5em * 1); -webkit-box-orient: vertical; overflow: hidden; }
+}

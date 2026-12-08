@@ -1,0 +1,109 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": true,
+		"useRootPaddingAwareAlignments": true,
+		"layout": { "contentSize": "780px", "wideSize": "1312px" },
+		"color": {
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"palette": [
+				{ "slug": "brand", "name": "الأصفر (العلامة)", "color": "#e7c023" },
+				{ "slug": "brand-dark", "name": "أصفر داكن", "color": "#816a0e" },
+				{ "slug": "brand-tint", "name": "أصفر فاتح", "color": "#fbf4da" },
+				{ "slug": "contrast", "name": "النص", "color": "#1a1a1a" },
+				{ "slug": "muted", "name": "نص ثانوي", "color": "#5a5a5a" },
+				{ "slug": "meta", "name": "نص خافت", "color": "#767676" },
+				{ "slug": "base", "name": "أبيض", "color": "#ffffff" },
+				{ "slug": "page", "name": "خلفية الصفحة", "color": "#f5f5f5" },
+				{ "slug": "chip", "name": "رمادي فاتح", "color": "#eeeeee" },
+				{ "slug": "line", "name": "خطوط", "color": "#dfdfdf" },
+				{ "slug": "live", "name": "مباشر", "color": "#c2292b" }
+			],
+			"gradients": [
+				{ "slug": "hero-fade", "name": "تظليل الصورة", "gradient": "linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.85) 100%)" }
+			]
+		},
+		"typography": {
+			"defaultFontSizes": false,
+			"fluid": true,
+			"fontFamilies": [
+				{ "slug": "plex-arabic", "name": "IBM Plex Sans Arabic", "fontFamily": "\"IBM Plex Sans Arabic\", Tahoma, Verdana, sans-serif" },
+				{ "slug": "tahoma", "name": "Tahoma", "fontFamily": "Tahoma, Verdana, sans-serif" }
+			],
+			"fontSizes": [
+				{ "slug": "x-small", "name": "صغير جداً", "size": "12px", "fluid": false },
+				{ "slug": "small", "name": "صغير", "size": "14px", "fluid": false },
+				{ "slug": "medium", "name": "متوسط", "size": "16px", "fluid": false },
+				{ "slug": "large", "name": "كبير", "size": "18px", "fluid": false },
+				{ "slug": "x-large", "name": "كبير جداً", "size": "20px", "fluid": false },
+				{ "slug": "xx-large", "name": "عنوان", "size": "24px", "fluid": { "min": "20px", "max": "24px" } },
+				{ "slug": "huge", "name": "عنوان رئيسي", "size": "32px", "fluid": { "min": "24px", "max": "32px" } }
+			]
+		},
+		"spacing": {
+			"defaultSpacingSizes": false,
+			"units": [ "px", "%", "rem", "vw" ],
+			"spacingSizes": [
+				{ "slug": "10", "name": "4", "size": "4px" },
+				{ "slug": "20", "name": "8", "size": "8px" },
+				{ "slug": "30", "name": "12", "size": "12px" },
+				{ "slug": "40", "name": "16", "size": "16px" },
+				{ "slug": "50", "name": "24", "size": "24px" },
+				{ "slug": "60", "name": "32", "size": "32px" },
+				{ "slug": "70", "name": "48", "size": "48px" },
+				{ "slug": "80", "name": "64", "size": "64px" }
+			]
+		},
+		"border": { "radius": true, "color": true, "style": true, "width": true },
+		"custom": { "radius": { "card": "16px", "small": "4px" } }
+	},
+	"styles": {
+		"color": { "background": "var:preset|color|page", "text": "var:preset|color|contrast" },
+		"typography": { "fontFamily": "var:preset|font-family|plex-arabic", "fontSize": "var:preset|font-size|medium", "lineHeight": "1.7" },
+		"spacing": {
+			"blockGap": "16px",
+			"padding": { "left": "var:preset|spacing|40", "right": "var:preset|spacing|40" }
+		},
+		"elements": {
+			"link": {
+				"color": { "text": "var:preset|color|contrast" },
+				"typography": { "textDecoration": "none" },
+				":hover": { "typography": { "textDecoration": "underline" } }
+			},
+			"heading": { "typography": { "fontWeight": "700", "lineHeight": "1.45" }, "color": { "text": "var:preset|color|contrast" } },
+			"h1": { "typography": { "fontSize": "var:preset|font-size|huge" } },
+			"h2": { "typography": { "fontSize": "var:preset|font-size|xx-large" } },
+			"h3": { "typography": { "fontSize": "var:preset|font-size|x-large" } },
+			"h4": { "typography": { "fontSize": "var:preset|font-size|large" } },
+			"button": {
+				"color": { "background": "var:preset|color|brand", "text": "#000000" },
+				"typography": { "fontWeight": "700", "fontSize": "var:preset|font-size|small" },
+				"border": { "radius": "4px" },
+				"spacing": { "padding": { "top": "10px", "bottom": "10px", "left": "20px", "right": "20px" } },
+				":hover": { "color": { "background": "#caa616", "text": "#000000" } }
+			},
+			"caption": { "typography": { "fontSize": "var:preset|font-size|x-small" }, "color": { "text": "var:preset|color|meta" } }
+		},
+		"blocks": {
+			"core/post-title": { "typography": { "fontWeight": "700", "lineHeight": "1.5" } },
+			"core/post-date": { "typography": { "fontSize": "var:preset|font-size|x-small" }, "color": { "text": "var:preset|color|meta" } },
+			"core/post-terms": { "typography": { "fontSize": "var:preset|font-size|x-small", "fontWeight": "700" }, "elements": { "link": { "color": { "text": "var:preset|color|brand-dark" } } } },
+			"core/post-featured-image": { "border": { "radius": "16px" } },
+			"core/navigation": { "typography": { "fontSize": "16px", "fontWeight": "700" } },
+			"core/separator": { "color": { "text": "var:preset|color|line" } },
+			"core/query-pagination": { "typography": { "fontWeight": "700" } },
+			"core/quote": { "border": { "left": { "width": "0" }, "right": { "color": "var:preset|color|brand", "width": "4px", "style": "solid" } }, "spacing": { "padding": { "right": "16px" } } }
+		}
+	},
+	"templateParts": [
+		{ "name": "header", "title": "الترويسة", "area": "header" },
+		{ "name": "footer", "title": "التذييل", "area": "footer" },
+		{ "name": "sidebar", "title": "الشريط الجانبي", "area": "uncategorized" },
+		{ "name": "post-card-list", "title": "قائمة الأخبار", "area": "uncategorized" }
+	],
+	"customTemplates": [
+		{ "name": "page-wide", "title": "صفحة عريضة بدون عنوان", "postTypes": [ "page" ] }
+	]
+}

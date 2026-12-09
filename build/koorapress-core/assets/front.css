@@ -538,6 +538,8 @@ body:has(.ka-sh) { background: var(--ka-surface); }
 .ka-ad--inarticle .ka-ad__box, .ka-ad--infeed .ka-ad__box { max-width: 100%; height: 280px; }
 .ka-ad--infeed .ka-ad__box { max-width: 970px; }
 .ka-ad__box > ins, .ka-ad__box > iframe { max-width: 100%; }
+/* The box is a flex row, which would shrink AdSense's <ins> to 0px wide ("No slot size for availableWidth=0"): make it fill the box. */
+.ka-ad__box > ins.adsbygoogle { flex: 1 1 100%; width: 100%; min-width: 0; align-self: stretch; }
 .ka-ad-auto { margin: 28px auto; }
 .ka-ad-auto .ka-ad, .ka-feed-ad .ka-ad { margin-bottom: 0; }
 .ka-feed-ad { list-style: none; padding: 4px 0; }

@@ -3,7 +3,7 @@
  * Plugin Name: KooraPress Core
  * Plugin URI:  https://github.com/nidacademy/koorapress-theme
  * Description: Content types and interactive features for football sites using the KooraPress Theme: matches, competitions, teams, countries, standings, polls and a contact form.
- * Version:     1.0.1
+ * Version:     1.0.2
  * Author:      Nid Academy
  * Author URI:  https://github.com/nidacademy
  * Text Domain: koorapress-core
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'KA_VERSION', '1.0.1' );
+define( 'KA_VERSION', '1.0.2' );
 define( 'KA_DIR', plugin_dir_path( __FILE__ ) );
 define( 'KA_URL', plugin_dir_url( __FILE__ ) );
 

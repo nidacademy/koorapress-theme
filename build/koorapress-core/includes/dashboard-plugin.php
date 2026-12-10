@@ -180,8 +180,10 @@ function ka_kp_autos() {
 function ka_kp_problems() {
 	global $wpdb;
 	$out = array();
-	if ( '' === (string) ka_kp_set( 'api_key', '' ) ) {
-		$out[] = array( 'bad', 'No OpenRouter key: nothing can be written until you add one.', ka_kp_url( 'settings' ) );
+	// KooraPress Plugin 1.1.0+ has several text AI providers; older versions only OpenRouter.
+	$ready = class_exists( 'KAW_AI' ) && method_exists( 'KAW_AI', 'ready' ) ? KAW_AI::ready() : '' !== (string) ka_kp_set( 'api_key', '' );
+	if ( ! $ready ) {
+		$out[] = array( 'bad', 'No text AI provider is set up: nothing can be written until you add a key in Settings → Text AI.', ka_kp_url( 'settings' ) );
 	}
 	$budget = (float) ka_kp_set( 'monthly_budget', 0 );
 	if ( $budget > 0 && ka_kp_month_cost( gmdate( 'Ym' ) ) >= $budget ) {
